@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Circuit Master - Contenido del Módulo</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #000;
+            color: #fff;
+            font-family: 'Chakra Petch', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+        }
+
+        .game-window {
+            width: 100%;
+            height: 100%;
+            max-width: 1100px;
+            min-height: 500px;
+            max-height: 92vh;
+            display: flex;
+            flex-direction: column;
+            background: #000;
+        }
+
+        .header-section {
+            padding: 2vh 0;
+            text-align: center;
+            border-bottom: 1px solid #333;
+            flex-shrink: 0;
+            /* Nunca se aplasta */
+        }
+
+        .header-section h1 {
+            font-size: 36px;
+            letter-spacing: 4px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .header-section p {
+            font-size: 18px;
+            color: #ccc;
+            margin-top: 2px;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 2vh 4vw;
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        .field-label {
+            font-size: 20px;
+            margin-bottom: 10px;
+            flex-shrink: 0;
+        }
+
+        .top-info-row {
+            display: flex;
+            gap: 15px;
+            flex: 1;
+            margin-bottom: 1.5vh;
+            min-height: 0;
+        }
+
+        .text-fields {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5vh;
+            min-height: 0;
+        }
+
+        .input-box {
+            border: 2px solid #fff;
+            padding: 1.5vh 15px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            /* CRÍTICO: Evita que el texto superior se recorte en pantallas pequeñas */
+            color: #fff;
+            background: #000;
+            overflow: hidden;
+            border-radius: 4px;
+        }
+
+        .scrollable-content {
+            overflow-y: auto;
+            flex: 1;
+            margin-top: 5px;
+            font-size: 16px;
+            color: #fff;
+            padding-right: 5px;
+        }
+
+        .scrollable-content::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .scrollable-content::-webkit-scrollbar-track {
+            background: #000;
+        }
+
+        .scrollable-content::-webkit-scrollbar-thumb {
+            background: #444;
+            border-radius: 4px;
+        }
+
+        .image-placeholder {
+            flex: 1.2;
+            border: 2px solid #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #000;
+            color: #555;
+            font-size: 24px;
+            overflow: hidden;
+            border-radius: 4px;
+        }
+
+        .image-placeholder img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .error-tips-bar {
+            border: 2px solid #ff0000;
+            border-radius: 40px;
+            padding: 1vh 30px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 2vh;
+            flex-shrink: 0;
+        }
+
+        .error-text {
+            font-weight: bold;
+            font-size: 16px;
+            color: #fff;
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            flex-shrink: 0;
+        }
+
+        .nav-btn {
+            border: 1px solid #666;
+            background: #000;
+            color: #fff;
+            padding: 8px 20px;
+            /* Más angostos para que abarquen menos espacio */
+            cursor: pointer;
+            font-size: 15px;
+            font-family: inherit;
+            transition: all 0.2s;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: #fff;
+            text-shadow: 0 0 5px #fff;
+        }
+
+        footer {
+            height: 6vh;
+            /* Más armónico, cerca a 50px */
+            min-height: 50px;
+            border-top: 1px solid #333;
+            display: flex;
+            align-items: center;
+            padding: 0 40px;
+            justify-content: space-between;
+            flex-shrink: 0;
+        }
+
+        .config-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 18px;
+            /* Texto un poquitin más notorio en comparación a la barra y más grande asimetría visual */
+            cursor: pointer;
+            transition: color 0.2s, text-shadow 0.2s;
+        }
+
+        .config-btn img {
+            transition: filter 0.2s;
+        }
+
+        .config-btn:hover {
+            color: #0ff;
+            text-shadow: 0 0 8px rgba(0, 255, 255, 0.8);
+        }
+
+        .config-btn:hover img {
+            filter: drop-shadow(0 0 4px #0ff) invert(55%) sepia(100%) saturate(360%) hue-rotate(130deg) brightness(120%) contrast(150%);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="game-window">
+        <div class="header-section">
+            <h1>ACADEMY MODE</h1>
+            <p>Contenido del Módulo</p>
+        </div>
+
+        <div class="main-content" id="mainContent">
+            <!-- El contenido se generará dinámicamente con JS -->
+        </div>
+
+        <footer>
+            <div class="config-btn" onclick="location.href='config.html'">
+                <img src="../assets/Circuit Master imagenes/menu-iconos/icono configuracion.svg" alt="Config"
+                    style="width: 48px;"> Configuración
+            </div>
+            <div style="color: #444; font-size: 13px;">Versión 1.0</div>
+        </footer>
+    </div>
+
+    <script src="../scripts/progress.js"></script>
+    <script>
+        // base de datos de componentes  con imagen
+        const componentes = {
+            1: {
+                nombre: 'Resistor',
+                descripcion: 'El resistor (o resistencia) es un componente electrónico pasivo diseñado para introducir una resistencia eléctrica determinada entre dos puntos de un circuito. Su función principal es oponerse al flujo de la corriente eléctrica, reduciendo la intensidad o dividiendo el voltaje según la Ley de Ohm (V = I x R). Disipan la energía sobrante en forma de calor y son fundamentales para polarizar transistores o proteger LEDs.',
+                tips: 'Calcula siempre la disipación térmica (P = V x I). Si la corriente es muy alta y la resistencia es de solo 1/4W, esta se quemará.',
+                imagen: '../assets/Circuit Master imagenes/components/imagen resistor.svg'
+            },
+            2: {
+                nombre: 'Condensador',
+                descripcion: 'Un condensador (capacitador) es un componente pasivo capaz de almacenar energía sustentando un campo eléctrico. Está formado por dos superficies conductoras separadas por un material dieléctrico. Funciona como una "batería temporal" que se carga y descarga muy velozmente. Son vitales en fuentes de alimentación para filtrar el rizado de la señal, y en circuitos de radio para acoplar o desacoplar frecuencias de CA.',
+                tips: 'Los condensadores electrolíticos tienen polaridad estricta indicada por una franja negativa (-). Conectarlos al revés provocará su explosión.',
+                imagen: '../assets/Circuit Master imagenes/components/imagen condensador.svg'
+            },
+            3: {
+                nombre: 'Transistor',
+                descripcion: 'El transistor es un dispositivo semiconductor activo utilizado para generar, modificar, amplificar o conmutar señales eléctricas. Compuesto por tres terminales (Base, Colector, Emisor en transistores BJT), actúa como un "interruptor digital" controlado por corriente, o como un grifo que regula el paso de un gran caudal de electrones a partir de una señal muy débil en su base. Es el cimiento esencial de la electrónica moderna y los procesadores computacionales.',
+                tips: 'Requiere siempre una resistencia en la terminal Base para limitar la corriente de activación; de lo contrario, la unión del semiconductor interno se calcinará.',
+                imagen: '../assets/Circuit Master imagenes/components/imagen transitor.svg'
+            },
+            4: {
+                nombre: 'Diodo LED',
+                descripcion: 'Un Diodo Emisor de Luz (LED) es una fuente de luz semiconductora de estado sólido. Al polarizarse directamente, los electrones logran recombinarse con los huecos dentro del material, liberando energía en forma de fotones (electroluminiscencia). No tienen filamentos, lo que los hace extremadamente eficientes, duraderos y fríos en comparación con la iluminación incandescente. Su color depende directamente del material semiconductor empleado.',
+                tips: 'Posee polaridad obligatoria. Su lado plano o pata corta es el Cátodo (Negativo) y la pata larga es el Ánodo (Positivo). Excede su voltaje y se quemará instantáneamente.',
+                imagen: '../assets/Circuit Master imagenes/components/imagen led.svg'
+            },
+            5: {
+                nombre: 'Inductor',
+                descripcion: 'El inductor (bobina) es un componente pasivo diseñado para almacenar energía en forma de campo magnético cuando es atravesado por una corriente eléctrica. Debido al fenómeno de autoinducción, los inductores se oponen violentamente a los cambios bruscos en la corriente. Se utilizan extensamente en combinación con condensadores para crear circuitos resonantes, filtros pasabanda o en transformadores para elevar o reducir voltajes de corriente alterna.',
+                tips: 'Al desconectar bruscamente un inductor grande, el colapso de su campo magnético puede generar un pico de miles de voltios. Protege tu circuito usando un "diodo flyback".',
+                imagen: '../assets/Circuit Master imagenes/Componenetes electronicos/inductor.svg'
+            },
+            6: {
+                nombre: 'Diodo Rectificador',
+                descripcion: 'El diodo es un componente semiconductor de dos terminales (Ánodo y Cátodo) que permite el paso de corriente eléctr en una sola dirección. Actúa como una válvula unidireccional: en polarización directa conduce; en polarización inversa bloquea casi por completo el flujo. Esta característica lo hace fundamental en circuitos rectificadores que convierten corriente alterna (CA) a continua (CC), en circuitos clipper y clamper, y como protección de polaridad invertida.',
+                tips: 'La caída de tensión directa típica es ~0.7V para silicio y ~0.3V para germanio. Si necesitas menor caída usa un Schottky (~0.15-0.45V). Nunca conectes sin resistencia limitadora en serie.',
+                imagen: '../assets/Circuit Master imagenes/components/imagen resistor.svg'
+            },
+            7: {
+                nombre: 'Potenciómetro',
+                descripcion: 'El potenciómetro es un resistor variable de tres terminales que funciona como divisor de voltaje ajustable manualmente. Un cursor deslizable divide la resistencia total entre los dos extremos, permitiendo seleccionar cualquier valor entre 0Ω y el valor máximo. Se utilizan para controlar volumen en equipos de audio, ajustar la velocidad de motores, calibrar sensores, controlar el brillo de LEDs y como entrada analógica en microcontroladores.',
+                tips: 'Si lo usas como reóstato (solo 2 terminales), conecta siempre el cursor al terminal que se usa, nunca lo dejes flotante. Un potenciómetro sin carga en el wiper puede dar lecturas erráticas.',
+                imagen: '../assets/Circuit Master imagenes/components/imagen condensador.svg'
+            },
+            8: {
+                nombre: 'Pulsador (Push Button)',
+                descripcion: 'El pulsador es un interruptor momentáneo que cierra o abre un circuito eléctrico solo mientras está presionado. Existen dos tipos principales: Normalmente Abierto (NA/NO) que conduce al presionar, y Normalmente Cerrado (NC) que interrumpe al presionar. Son la interfaz humana más básica en electrónica y se usan en teclados, paneles de control, sistemas de alarma y como entrada digital en microcontroladores como Arduino.',
+                tips: 'Sin resistencia de pull-down o pull-up, la entrada de un microcontrolador queda "flotante" generando lecturas aleatorias. Usa siempre una resistencia 10kΩ a VCC (pull-up) o a GND (pull-down).',
+                imagen: '../assets/Circuit Master imagenes/components/imagen transitor.svg'
+            },
+            9: {
+                nombre: 'Capacitor Electrolítico',
+                descripcion: 'El capacitor electrolítico es un tipo de condensador polarizado con valores de capacidad muy altos (desde 1μF hasta miles de μF) en un cuerpo compacto. Usa un electrolito líquido o sólido como dieléctrico. Es indispensable en fuentes de alimentación para filtrar el rizado de CA residual, en circuitos de acoplamiento/desacoplamiento de audio, y como almacenamiento de energía en flashes fotográficos y sistemas de arranque.',
+                tips: 'Tiene polaridad estricta. El terminal positivo suele ser el más largo o el que NO tiene la banda negra/blanca. Conectarlo al revés genera calor y puede explotar proyectando el electrolito.',
+                imagen: '../assets/Circuit Master imagenes/components/imagen condensador.svg'
+            },
+            10: {
+                nombre: 'Circuito Integrado 555',
+                descripcion: 'El temporizador 555 es uno de los circuitos integrados más vendidos de la historia. Es un chip versátil de 8 pines capaz de funcionar en tres modos principales: Astable (genera señales de reloj u oscilaciones continuas), Monoestable (produce un pulso de duración fija al recibir un trigger) y Biestable (actúa como flip-flop). Se utiliza en generadores de pulsos, moduladores de ancho de pulso (PWM), temporizadores y alarmas.',
+                tips: 'En modo astable, la frecuencia depende de R1, R2 y C: f=1.44/((R1+2·R2)·C). El duty cycle nunca puede ser menor al 50% con la configuración estándar; usa un diodo en paralelo con R2 para lograrlo.',
+                imagen: '../assets/Circuit Master imagenes/components/imagen resistor.svg'
+            }
+        };
+
+        // Obtener el parametro modulo de la URL
+        const urlParams = new URLSearchParams(window.location.search);
+        let modulo = urlParams.get('modulo') || '1';  // por defecto módulo 1
+
+        // Si el moodulo no existe, mostrar el 1
+        if (!componentes[modulo]) modulo = '1';
+
+        const comp = componentes[modulo];
+
+        // ruta base de las imágenes (ajustar si es necesario)
+        const imagePath = '../assets/';
+
+        // Construir el HTML del contenido
+        const contentHTML = `
+            <div class="field-label">Aprender del Componente</div>
+            
+            <div class="top-info-row">
+                <div class="text-fields">
+                    <div class="input-box" style="flex: 0 0 auto; min-height: fit-content; overflow: hidden;">
+                        <strong style="color: #666; font-weight: normal; font-size: 18px; flex-shrink: 0; white-space: nowrap;">Nombre técnico del Componente:</strong>
+                        <div style="margin-top: 5px; font-size: 18px; color: #fff;">${comp.nombre}</div>
+                    </div>
+                    <div class="input-box" style="flex: 1; overflow: hidden;">
+                        <strong style="color: #666; font-weight: normal; font-size: 18px; flex-shrink: 0; white-space: nowrap;">Descripción Funcional:</strong>
+                        <div class="scrollable-content">${comp.descripcion}</div>
+                    </div>
+                </div>
+                <div class="image-placeholder">
+                    <img src="${comp.imagen}" alt="${comp.nombre}" style="width: 70%; height: auto; object-fit: contain; filter: brightness(0) invert(1) drop-shadow(0.05rem 0 0 #fff) drop-shadow(-0.05rem 0 0 #fff) drop-shadow(0 0.05rem 0 #fff) drop-shadow(0 -0.05rem 0 #fff);">
+                </div>
+            </div>
+
+            <div class="error-tips-bar">
+                <img src="../assets/Circuit Master imagenes/academy-content/icono de error.svg" alt="Error" style="height: 35px;">
+                <div class="error-text"><span>Tips de Error:</span> <span style="font-weight: normal;">${comp.tips}</span></div>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="nav-btn" onclick="location.href='menu.html'">Volver al menú</button>
+                <button class="nav-btn" onclick="location.href='academy-selection.html'">Sección de Módulos</button>
+                <button class="nav-btn" style="padding: 10px 50px;" onclick="siguienteModulo()">Next</button>
+            </div>
+        `;
+
+        document.getElementById('mainContent').innerHTML = contentHTML;
+
+        // Marcar módulo como visto y navegar
+        if (window.Progress) Progress.markAcademySeen(parseInt(modulo));
+
+        // Función para ir al siguiente módulo (cíclico 1-10)
+        function siguienteModulo() {
+            let next = (parseInt(modulo) % 10) + 1;
+            location.href = `academy-content.html?modulo=${next}`;
+        }
+    </script>
+</body>
+
+</html>

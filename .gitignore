@@ -1,0 +1,13 @@
+# Dependencias
+node_modules/
+dist/
+
+# Seguridad
+.env
+*.log
+
+# Sistema y Editores
+.DS_Store
+.vscode/
+.idea/
+Thumbs.db

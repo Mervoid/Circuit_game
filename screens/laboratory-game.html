@@ -1,0 +1,1398 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratorio — CIRCUIT MASTER</title>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: #000;
+            color: #fff;
+            font-family: 'Chakra Petch', sans-serif;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .page-header {
+            text-align: center;
+            padding: 20px 0 10px;
+        }
+
+        .page-header h1 {
+            font-size: 42px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            padding: 10px 40px 25px;
+            border-bottom: 1px solid #222;
+        }
+
+        .btn-back-wrap {
+            border: 1px solid #555;
+            padding: 8px 30px;
+            cursor: pointer;
+            transition: 0.2s;
+            background: transparent;
+        }
+
+        .btn-back-wrap:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: #fff;
+        }
+
+        .btn-back-txt {
+            color: #fff;
+            font-size: 16px;
+            font-family: 'Chakra Petch', sans-serif;
+        }
+
+        .timer-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-left: 20px;
+        }
+
+        .timer-icon svg {
+            width: 32px;
+            height: 32px;
+            fill: none;
+            stroke: #fff;
+            stroke-width: 1.5;
+        }
+
+        .timer-val {
+            font-size: 22px;
+            font-weight: 400;
+            min-width: 65px;
+        }
+
+        .timer-val.danger {
+            color: #f44;
+            animation: blink .7s infinite;
+        }
+
+        @keyframes blink {
+            50% {
+                opacity: .5
+            }
+        }
+
+        .progress-container {
+            flex: 1;
+            max-width: 700px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .progress-bar {
+            flex: 1;
+            height: 26px;
+            border-radius: 13px;
+            background: #111;
+            border: 1px solid #333;
+            display: flex;
+            align-items: center;
+            padding: 0 3px;
+            position: relative;
+        }
+
+        .prog-red {
+            height: 20px;
+            background: #c44;
+            border-radius: 10px 0 0 10px;
+            transition: width .5s;
+        }
+
+        .separator-line {
+            width: 1px;
+            height: 40px;
+            background: #333;
+            margin: 0 10px;
+        }
+
+        .prog-green {
+            height: 20px;
+            background: #6c5;
+            border-radius: 10px;
+            transition: width .5s;
+            margin-left: auto;
+        }
+
+        .score-pill {
+            background: #111;
+            border: 1px solid #333;
+            border-radius: 15px;
+            padding: 6px 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* ── MAIN LAYOUT ── */
+        .main-body {
+            flex: 1;
+            display: flex;
+            overflow: hidden;
+            padding: 25px 40px;
+            gap: 30px;
+        }
+
+        /* ── LEFT PANEL ── */
+        .left-panel {
+            width: 280px;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .action-box {
+            background: #0b1120;
+            flex: 1;
+            padding: 25px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            position: relative;
+            border-radius: 2px;
+        }
+
+        .action-box h2 {
+            font-size: 22px;
+            font-weight: 400;
+            margin-bottom: 5px;
+            text-align: left;
+            color: #fff;
+        }
+
+        .btn-resolver,
+        .btn-wire,
+        .btn-reset,
+        .btn-next {
+            background: transparent;
+            border: 1px solid #3b425b;
+            color: #fff;
+            padding: 12px;
+            font-size: 14px;
+            font-family: inherit;
+            cursor: pointer;
+            transition: 0.2s;
+            text-align: center;
+            width: 100%;
+        }
+
+        .btn-resolver:hover,
+        .btn-wire:hover,
+        .btn-reset:hover {
+            border-color: #8892b0;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .btn-resolver {
+            font-size: 16px;
+            border-color: #5a6690;
+        }
+
+        .btn-resolver:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .btn-next {
+            border-color: #6c5;
+            color: #6c5;
+            display: none;
+        }
+
+        .btn-next:hover {
+            background: #6c5;
+            color: #000;
+        }
+
+        .btn-wire.on {
+            border-color: #f90;
+            color: #f90;
+            background: rgba(255, 153, 0, 0.1);
+        }
+
+        .btn-ranking {
+            background: #110a20;
+            border: 1px solid #371d57;
+            color: #fff;
+            padding: 18px 20px;
+            font-size: 20px;
+            font-family: inherit;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: 0.2s;
+        }
+
+        .btn-ranking:hover {
+            border-color: #6a3ab2;
+            background: #1a0f30;
+        }
+
+        /* ── CENTER AREA ── */
+        .center-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: #000;
+            user-select: none;
+        }
+
+        .instr-text {
+            font-size: 18px;
+            color: #fff;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        #bb-wrap {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            user-select: none;
+        }
+
+        #bb-svg {
+            filter: drop-shadow(0 4px 20px rgba(255, 255, 255, .1));
+            display: block;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        /* ── BOTTOM TRAY ── */
+        .bottom-tray {
+            height: 120px;
+            flex-shrink: 0;
+            background: #161616;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .tray-arrow {
+            width: 40px;
+            height: 80px;
+            cursor: pointer;
+            fill: #777;
+            transition: 0.2s;
+            background: none;
+            border: none;
+        }
+
+        .tray-arrow:hover {
+            fill: #aaa;
+        }
+
+        .tray-slots {
+            display: flex;
+            gap: 12px;
+            height: 90px;
+        }
+
+        .comp-slot {
+            width: 110px;
+            height: 100%;
+            background: #252525;
+            border: 2px solid #3a3a3a;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            cursor: grab;
+            transition: 0.2s;
+            user-select: none;
+        }
+
+        .comp-slot:hover {
+            border-color: #666;
+            background: #2f2f2f;
+        }
+
+        .comp-slot.dragging {
+            opacity: .3;
+        }
+
+        .comp-slot svg {
+            width: 60px;
+            height: 30px;
+        }
+
+        .comp-slot span {
+            font-size: 11px;
+            color: #999;
+            text-align: center;
+        }
+
+        #ghost {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            display: none;
+        }
+
+        /* ── FOOTER ── */
+        .footer {
+            border-top: 1px solid #222;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #000;
+        }
+
+        .footer-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 16px;
+            color: #ccc;
+            text-decoration: none;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .footer-left svg {
+            width: 24px;
+            height: 24px;
+            fill: none;
+            stroke: #ccc;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            transition: 0.2s;
+        }
+
+        .footer-left:hover,
+        .footer-left:hover svg {
+            color: #fff;
+            stroke: #fff;
+        }
+
+        .footer-right {
+            color: #555;
+            font-size: 14px;
+        }
+
+        /* Removidas dependencias a body.wire-active y btn-wire styles ya que es integrado nativo ahora */
+    </style>
+</head>
+
+<body>
+    <!-- DRAG GHOST -->
+    <div id="ghost"><svg id="ghost-svg" width="60" height="28" viewBox="0 0 60 28"></svg></div>
+
+    <div class="page-header">
+        <h1 data-i18n="lab_mode_title">Laboratory Mode</h1>
+    </div>
+
+    <div class="toolbar">
+        <button class="btn-back-wrap" onclick="location.href='laboratory-selection.html'">
+            <span class="btn-back-txt" data-i18n="btn_back">Volver al menú</span>
+        </button>
+        <div class="timer-group">
+            <div class="timer-icon">
+                <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="13" r="8"></circle>
+                    <path d="M12 9v4l2 2M10 3h4M12 3v2"></path>
+                </svg>
+            </div>
+            <div class="timer-val" id="timerEl">02:30</div>
+        </div>
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="prog-red" id="progRed" style="width:0%"></div>
+                <div class="separator-line"></div>
+                <div class="prog-green" id="progGreen" style="width:100%"></div>
+            </div>
+            <div class="score-pill" id="scoreEl">0</div>
+        </div>
+    </div>
+
+    <div class="main-body">
+        <div class="left-panel">
+            <div class="action-box">
+                <h2 data-i18n="solve_problem">Resolver Problema</h2>
+                <div id="fbEl" style="font-size:14px;color:#8892b0;margin-bottom:10px;flex:1;line-height:1.4;">
+                    Arrastra los componentes al protoboard desde la bandeja inferior, luego conecta los cables dando
+                    clic en los orificios.
+                </div>
+                <button class="btn-resolver" id="verifyBtn" onclick="verificar()" data-i18n="btn_verify">Verificar
+                    Circuito</button>
+                <button class="btn-next" id="nextBtn" onclick="siguienteNivel()" data-i18n="btn_next">→ Ver
+                    Resumen</button>
+                <button class="btn-reset" onclick="reiniciar()">↺ <span
+                        data-i18n="btn_restart">Reiniciar</span></button>
+            </div>
+            <button class="btn-ranking" onclick="location.href='achievements.html'">
+                <span data-i18n="ranking">Ranking</span>
+            </button>
+        </div>
+
+        <div class="center-area">
+            <div class="instr-text" id="instrText" data-i18n="lab_mission_default">
+                Esquema incompleto donde el estudiante debe "arrastrar" el componente correcto
+            </div>
+            <div id="bb-wrap">
+                <svg id="bb-svg" width="760" height="390"></svg>
+            </div>
+        </div>
+    </div>
+
+    <div class="bottom-tray">
+        <button class="tray-arrow" onclick="shiftTray(-1)">
+            <svg viewBox="0 0 24 24" preserveAspectRatio="none">
+                <polygon points="24,0 0,12 24,24" />
+            </svg>
+        </button>
+        <div class="tray-slots" id="traySlots"></div>
+        <button class="tray-arrow" onclick="shiftTray(1)">
+            <svg viewBox="0 0 24 24" preserveAspectRatio="none">
+                <polygon points="0,0 24,12 0,24" />
+            </svg>
+        </button>
+    </div>
+
+    <div class="footer">
+        <a href="config.html" class="footer-left">
+            <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path
+                    d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z">
+                </path>
+            </svg>
+            Configuración
+        </a>
+        <div class="footer-right">Versión 1.0</div>
+    </div>
+
+    <script src="../scripts/translations.js"></script>
+    <script src="../scripts/progress.js"></script>
+    <script>
+        // Si la función loadLanguage existe globalmente, inicializarla
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof loadLanguage === 'function') {
+                const lang = localStorage.getItem('gameLang') || localStorage.getItem('circuit_lang') || 'es';
+                loadLanguage(lang);
+            }
+        });
+
+        const NS = 'http://www.w3.org/2000/svg';
+
+        // Leer nivel desde URL (?modulo=1)
+        const urlP = new URLSearchParams(location.search);
+        const MAX_LEVEL = 15;
+        const rawLevel = parseInt(urlP.get('modulo') || '1');
+        const LEVEL = Number.isFinite(rawLevel) ? Math.min(MAX_LEVEL, Math.max(1, rawLevel)) : 1;
+
+        const LEVEL_TIMES = {
+            1: 150, 2: 145, 3: 145, 4: 140, 5: 140,
+            6: 135, 7: 130, 8: 130, 9: 125, 10: 120,
+            11: 120, 12: 115, 13: 110, 14: 105, 15: 100,
+        };
+        const MAX_TIME = LEVEL_TIMES[LEVEL] || 150;
+
+        const LEVEL_NAMES = {
+            1: 'El Primer LED',
+            2: 'Proteccion Basica',
+            3: 'Doble Iluminacion',
+            4: 'Control de Corriente',
+            5: 'Dos Ramas LED',
+            6: 'Resistencia en Cascada',
+            7: 'Balance de Cargas',
+            8: 'Trio Luminoso',
+            9: 'Malla Compacta',
+            10: 'Practica Maestra',
+            11: 'Cadena Extendida',
+            12: 'Doble Balance',
+            13: 'Puente Luminoso',
+            14: 'Malla Controlada',
+            15: 'Gran Ensamble',
+        };
+
+        const LEVEL_DESCS = {
+            1: 'Conecta 1 bateria, 1 resistencia y 1 LED en un circuito cerrado.',
+            2: 'Repite el circuito base con menos tiempo, manteniendo LED protegido.',
+            3: 'Enciende dos LEDs con una sola fuente y una resistencia de control.',
+            4: 'Integra dos resistencias y un LED para estabilizar la corriente.',
+            5: 'Crea una red con dos resistencias y dos LEDs totalmente funcional.',
+            6: 'Usa tres resistencias y un LED, evitando componentes sueltos.',
+            7: 'Balancea tres resistencias con dos LEDs en la misma malla.',
+            8: 'Construye una red con dos resistencias y tres LEDs conectados.',
+            9: 'Organiza tres resistencias y dos LEDs en un trazado compacto.',
+            10: 'Integra tres resistencias y tres LEDs en una solucion estable.',
+            11: 'Escala el circuito con cuatro resistencias y dos LEDs activos.',
+            12: 'Mantiene continuidad total con cuatro resistencias y tres LEDs.',
+            13: 'Conecta tres resistencias y cuatro LEDs sin ramas muertas.',
+            14: 'Usa cuatro resistencias y tres LEDs con tiempo limitado.',
+            15: 'Nivel final: cuatro resistencias y cuatro LEDs completamente operativos.',
+        };
+
+        // Actualizar título de la instrucción
+        document.addEventListener('DOMContentLoaded', () => {
+            const instr = document.getElementById('instrText');
+            if (instr) {
+                const titleStr = `<span style="font-size:16px;color:#a0cfff;font-weight:700;display:block;margin-bottom:6px;">MISION NIVEL ${LEVEL}: ${LEVEL_NAMES[LEVEL] || ''}</span>`;
+                instr.innerHTML = titleStr + `<span style="color:#d0d0d0;">${LEVEL_DESCS[LEVEL] || 'Resuelve el problema construyendo el circuito.'}</span>`;
+            }
+        });
+
+        // Breadboard geometry constants────
+        const COLS = 35;
+        const HOLE_R = 5.5;
+        const COL_DX = 20;
+        const COL_X0 = 60;
+
+        const ROW_DEFS = [
+            { id: 'rp_t', y: 24, lbl: '+', rail: 'vcc', clr: '#993333' },
+            { id: 'rm_t', y: 46, lbl: '−', rail: 'gnd', clr: '#224499' },
+            { id: 'a', y: 84, lbl: 'a', rail: null, clr: '#5a5028' },
+            { id: 'b', y: 108, lbl: 'b', rail: null, clr: '#5a5028' },
+            { id: 'c', y: 132, lbl: 'c', rail: null, clr: '#5a5028' },
+            { id: 'd', y: 156, lbl: 'd', rail: null, clr: '#5a5028' },
+            { id: 'e', y: 180, lbl: 'e', rail: null, clr: '#5a5028' },
+            { id: 'f', y: 218, lbl: 'f', rail: null, clr: '#5a5028' },
+            { id: 'g', y: 242, lbl: 'g', rail: null, clr: '#5a5028' },
+            { id: 'h', y: 266, lbl: 'h', rail: null, clr: '#5a5028' },
+            { id: 'i', y: 290, lbl: 'i', rail: null, clr: '#5a5028' },
+            { id: 'j', y: 314, lbl: 'j', rail: null, clr: '#5a5028' },
+            { id: 'rm_b', y: 351, lbl: '−', rail: 'gnd2', clr: '#224499' },
+            { id: 'rp_b', y: 373, lbl: '+', rail: 'vcc2', clr: '#993333' },
+        ];
+
+        const holes = {};
+        const placed = [];
+        const wires = [];
+        let selectedHole = null;
+        // El modo de cableado es predeterminado ahora (wireMode se elimina)
+        let levelDone = false;
+        let xp = 0;
+        let timeLeft = MAX_TIME;
+        let timerIv;
+        let wireColorIdx = 0;
+
+        const WIRE_PALETTE = ['#ffd700', '#22cc55', '#888888', '#ff8800', '#4499ff', '#ffffff', '#aa44ff'];
+
+        function getWireColor(netA, netB) {
+            if (['vcc', 'vcc2'].includes(netA) || ['vcc', 'vcc2'].includes(netB)) return '#cc2222';
+            if (['gnd', 'gnd2'].includes(netA) || ['gnd', 'gnd2'].includes(netB)) return '#111111';
+            const c = WIRE_PALETTE[wireColorIdx % WIRE_PALETTE.length];
+            wireColorIdx++;
+            return c;
+        }
+
+        function buildHoles() {
+            ROW_DEFS.forEach(r => {
+                for (let col = 1; col <= COLS; col++) {
+                    const id = `${r.id}_${col}`;
+                    let net = r.rail ? r.rail : ('abcde'.includes(r.id) ? `top_${col}` : `bot_${col}`);
+                    holes[id] = {
+                        id, x: COL_X0 + (col - 1) * COL_DX, y: r.y,
+                        net, rowId: r.id, col, isRail: !!r.rail, rail: r.rail,
+                        color: r.clr, el: null, compId: null
+                    };
+                }
+            });
+        }
+        buildHoles();
+
+        const svg = document.getElementById('bb-svg');
+        function svgEl(tag, attrs, txt) {
+            const el = document.createElementNS(NS, tag);
+            Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
+            if (txt !== undefined) el.textContent = txt;
+            return el;
+        }
+
+        function renderBB() {
+            // Fondo general Protoboard (Blanco técnico opaco como la imagen)
+            svg.appendChild(svgEl('rect', { x: 20, y: 10, width: 730, height: 370, rx: 6, fill: '#f6f6f8', stroke: '#dddddf', 'stroke-width': 2 }));
+
+            // Hendidura central para ICs (DIP)
+            svg.appendChild(svgEl('rect', { x: 50, y: 191, width: COLS * COL_DX + 10, height: 16, fill: '#e4e4e6', stroke: '#d6d6d8', 'stroke-width': 1 }));
+
+            // Líneas de polaridad (Continuas)
+            const rightEdge = COL_X0 + (COLS - 1) * COL_DX + 15;
+
+            // Arriba (+ rojo, - azul)
+            svg.appendChild(svgEl('line', { x1: 50, y1: 18, x2: rightEdge, y2: 18, stroke: '#d03030', 'stroke-width': 3 }));
+            svg.appendChild(svgEl('line', { x1: 50, y1: 55, x2: rightEdge, y2: 55, stroke: '#3050d0', 'stroke-width': 3 }));
+
+            // Abajo (+ rojo, - azul simulando la toma)
+            svg.appendChild(svgEl('line', { x1: 50, y1: 343, x2: rightEdge, y2: 343, stroke: '#3050d0', 'stroke-width': 3 }));
+            svg.appendChild(svgEl('line', { x1: 50, y1: 382, x2: rightEdge, y2: 382, stroke: '#d03030', 'stroke-width': 3 }));
+
+            // Números y letras (Gris técnico y fino)
+            for (let c = 1; c <= COLS; c++) {
+                if (c % 5 === 0 || c === 1) {
+                    svg.appendChild(svgEl('text', {
+                        x: COL_X0 + (c - 1) * COL_DX, y: 73, 'text-anchor': 'middle',
+                        fill: '#777', 'font-size': 9, 'font-family': 'Chakra Petch'
+                    }, String(c)));
+                    svg.appendChild(svgEl('text', {
+                        x: COL_X0 + (c - 1) * COL_DX, y: 335, 'text-anchor': 'middle',
+                        fill: '#777', 'font-size': 9, 'font-family': 'Chakra Petch'
+                    }, String(c)));
+                }
+            }
+
+            ROW_DEFS.filter(r => r.rail == null).forEach(r => {
+                svg.appendChild(svgEl('text', {
+                    x: 40, y: r.y + 3, 'text-anchor': 'middle', fill: '#666',
+                    'font-size': 9, 'font-family': 'monospace'
+                }, r.lbl));
+            });
+
+            // Polaridades a la izquierda (+ -)
+            svg.appendChild(svgEl('text', { x: 38, y: 28, 'text-anchor': 'middle', fill: '#d03030', 'font-size': 14, 'font-weight': 'bold' }, '+'));
+            svg.appendChild(svgEl('text', { x: 38, y: 50, 'text-anchor': 'middle', fill: '#3050d0', 'font-size': 18, 'font-weight': 'bold' }, '-'));
+            svg.appendChild(svgEl('text', { x: 38, y: 355, 'text-anchor': 'middle', fill: '#3050d0', 'font-size': 18, 'font-weight': 'bold' }, '-'));
+            svg.appendChild(svgEl('text', { x: 38, y: 377, 'text-anchor': 'middle', fill: '#d03030', 'font-size': 14, 'font-weight': 'bold' }, '+'));
+
+            Object.values(holes).forEach(h => {
+                // Sombra de orificio
+                svg.appendChild(svgEl('rect', {
+                    x: h.x - 4, y: h.y - 4, width: 8, height: 8,
+                    fill: '#ddd', stroke: 'none', rx: 1, 'pointer-events': 'none'
+                }));
+
+                const c = svgEl('circle', {
+                    cx: h.x, cy: h.y, r: 3.5,
+                    fill: '#222', stroke: 'none',
+                    'data-id': h.id, 'pointer-events': 'visiblePainted', cursor: 'pointer'
+                });
+
+                // Fondo real (hole) que se mostrará y sobre clickeará
+                svg.appendChild(c);
+                h.el = c;
+            });
+        }
+        renderBB();
+
+        const wireLayer = svgEl('g', { id: 'wire-layer' });
+        // Set pointer-events to none so wires down the line do not block clicks to holes
+        wireLayer.setAttribute('pointer-events', 'none');
+
+        const compLayer = svgEl('g', { id: 'comp-layer' });
+        svg.appendChild(wireLayer);
+        svg.appendChild(compLayer);
+
+        let hoveredHole = null;
+
+        svg.addEventListener('click', e => {
+            // Native hit target allows direct mapping ignoring responsive scale issues
+            if (e.target.tagName === 'circle' && e.target.hasAttribute('data-id')) {
+                handleHoleClick(e.target.getAttribute('data-id'));
+            }
+        });
+
+        svg.addEventListener('mousemove', e => {
+            if (e.target.tagName === 'circle' && e.target.hasAttribute('data-id')) {
+                const id = e.target.getAttribute('data-id');
+                if (id !== hoveredHole) {
+                    if (hoveredHole && hoveredHole !== selectedHole) restoreHole(hoveredHole);
+                    hoveredHole = id;
+                    if (id !== selectedHole) {
+                        holes[id].el.setAttribute('fill', '#a0cfff');
+                        svg.style.cursor = 'crosshair';
+                    }
+                }
+            } else {
+                if (hoveredHole && hoveredHole !== selectedHole) {
+                    restoreHole(hoveredHole);
+                    hoveredHole = null;
+                    svg.style.cursor = 'default';
+                }
+            }
+        });
+
+        const timerEl = document.getElementById('timerEl');
+        const progRed = document.getElementById('progRed');
+        const progGreen = document.getElementById('progGreen');
+        const scoreEl = document.getElementById('scoreEl');
+
+        function fmt(s) { return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; }
+        function calcStarsFromTime(remainingSeconds) {
+            const ratio = remainingSeconds / MAX_TIME;
+            if (ratio > 0.6) return 3;
+            if (ratio > 0.25) return 2;
+            return 1;
+        }
+
+        function updateProgress() {
+            const pct = (timeLeft / MAX_TIME) * 100;
+            progGreen.style.width = pct + '%';
+            progRed.style.width = (100 - pct) + '%';
+        }
+
+        function startTimer() {
+            timerEl.textContent = fmt(timeLeft);
+            updateProgress();
+            timerIv = setInterval(() => {
+                if (levelDone) return;
+                if (timeLeft > 0) {
+                    timeLeft--;
+                    timerEl.textContent = fmt(timeLeft);
+                    updateProgress();
+                    if (timeLeft <= 30) timerEl.classList.add('danger');
+                } else {
+                    clearInterval(timerIv);
+                    fb('⏰ Tiempo agotado. ¡Reinicia el nivel!', 'err');
+                }
+            }, 1000);
+        }
+        window.addEventListener('load', startTimer);
+
+        const L_TRAYS = {
+            1: [
+                { type: 'battery', label: 'Bateria 9V' },
+                { type: 'resistor', label: 'Resistor 220 ohm' },
+                { type: 'led', label: 'LED Rojo' },
+            ],
+            2: [
+                { type: 'battery', label: 'Bateria 9V' },
+                { type: 'resistor', label: 'Resistor 220 ohm' },
+                { type: 'led', label: 'LED Rojo' },
+            ],
+            3: [
+                { type: 'battery', label: 'Bateria 9V' },
+                { type: 'resistor', label: 'Resistor 220 ohm' },
+                { type: 'led', label: 'LED Rojo' },
+                { type: 'led', label: 'LED Verde' },
+            ],
+            4: [
+                { type: 'battery', label: 'Bateria 9V' },
+                { type: 'resistor', label: 'Resistor 220 ohm' },
+                { type: 'resistor', label: 'Resistor 470 ohm' },
+                { type: 'led', label: 'LED Rojo' },
+            ],
+            5: [
+                { type: 'battery', label: 'Bateria 9V' },
+                { type: 'resistor', label: 'Resistor 220 ohm' },
+                { type: 'resistor', label: 'Resistor 470 ohm' },
+                { type: 'led', label: 'LED Rojo' },
+                { type: 'led', label: 'LED Verde' },
+            ],
+            6: [
+                { type: 'battery', label: 'Bateria 9V' },
+                { type: 'resistor', label: 'Resistor 220 ohm' },
+                { type: 'resistor', label: 'Resistor 470 ohm' },
+                { type: 'resistor', label: 'Resistor 220 ohm' },
+                { type: 'led', label: 'LED Rojo' },
+            ],
+            7: [
+                { type: 'battery', label: 'Bateria 9V' },
+                { type: 'resistor', label: 'Resistor 220 ohm' },
+                { type: 'resistor', label: 'Resistor 470 ohm' },
+                { type: 'resistor', label: 'Resistor 220 ohm' },
+                { type: 'led', label: 'LED Rojo' },
+                { type: 'led', label: 'LED Azul' },
+            ],
+            8: [
+                { type: 'battery', label: 'Bateria 9V' },
+                { type: 'resistor', label: 'Resistor 220 ohm' },
+                { type: 'resistor', label: 'Resistor 470 ohm' },
+                { type: 'led', label: 'LED Rojo' },
+                { type: 'led', label: 'LED Verde' },
+                { type: 'led', label: 'LED Azul' },
+            ],
+            9: [
+                { type: 'battery', label: 'Bateria 9V' },
+                { type: 'resistor', label: 'Resistor 220 ohm' },
+                { type: 'resistor', label: 'Resistor 470 ohm' },
+                { type: 'resistor', label: 'Resistor 220 ohm' },
+                { type: 'led', label: 'LED Rojo' },
+                { type: 'led', label: 'LED Verde' },
+            ],
+            10: [
+                { type: 'battery', label: 'Bateria 9V' },
+                { type: 'resistor', label: 'Resistor 220 ohm' },
+                { type: 'resistor', label: 'Resistor 470 ohm' },
+                { type: 'resistor', label: 'Resistor 220 ohm' },
+                { type: 'led', label: 'LED Rojo' },
+                { type: 'led', label: 'LED Verde' },
+                { type: 'led', label: 'LED Azul' },
+            ],
+            11: [
+                { type: 'battery', label: 'Bateria 9V' },
+                { type: 'resistor', label: 'Resistor 220 ohm' },
+                { type: 'resistor', label: 'Resistor 470 ohm' },
+                { type: 'resistor', label: 'Resistor 220 ohm' },
+                { type: 'resistor', label: 'Resistor 470 ohm' },
+                { type: 'led', label: 'LED Rojo' },
+                { type: 'led', label: 'LED Verde' },
+            ],
+            12: [
+                { type: 'battery', label: 'Bateria 9V' },
+                { type: 'resistor', label: 'Resistor 220 ohm' },
+                { type: 'resistor', label: 'Resistor 470 ohm' },
+                { type: 'resistor', label: 'Resistor 220 ohm' },
+                { type: 'resistor', label: 'Resistor 470 ohm' },
+                { type: 'led', label: 'LED Rojo' },
+                { type: 'led', label: 'LED Verde' },
+                { type: 'led', label: 'LED Azul' },
+            ],
+            13: [
+                { type: 'battery', label: 'Bateria 9V' },
+                { type: 'resistor', label: 'Resistor 220 ohm' },
+                { type: 'resistor', label: 'Resistor 470 ohm' },
+                { type: 'resistor', label: 'Resistor 220 ohm' },
+                { type: 'led', label: 'LED Rojo' },
+                { type: 'led', label: 'LED Verde' },
+                { type: 'led', label: 'LED Azul' },
+                { type: 'led', label: 'LED Amarillo' },
+            ],
+            14: [
+                { type: 'battery', label: 'Bateria 9V' },
+                { type: 'resistor', label: 'Resistor 220 ohm' },
+                { type: 'resistor', label: 'Resistor 470 ohm' },
+                { type: 'resistor', label: 'Resistor 220 ohm' },
+                { type: 'resistor', label: 'Resistor 470 ohm' },
+                { type: 'led', label: 'LED Rojo' },
+                { type: 'led', label: 'LED Verde' },
+                { type: 'led', label: 'LED Azul' },
+            ],
+            15: [
+                { type: 'battery', label: 'Bateria 9V' },
+                { type: 'resistor', label: 'Resistor 220 ohm' },
+                { type: 'resistor', label: 'Resistor 470 ohm' },
+                { type: 'resistor', label: 'Resistor 220 ohm' },
+                { type: 'resistor', label: 'Resistor 470 ohm' },
+                { type: 'led', label: 'LED Rojo' },
+                { type: 'led', label: 'LED Verde' },
+                { type: 'led', label: 'LED Azul' },
+                { type: 'led', label: 'LED Amarillo' },
+            ],
+        };
+
+        const TRAY_ITEMS = L_TRAYS[LEVEL] || L_TRAYS[1];
+
+        const TRAY_SVG = {
+            battery: `<rect x="2" y="7" width="44" height="14" rx="2" fill="none" stroke="#ffa500" stroke-width="1.5"/>
+             <rect x="46" y="11" width="6" height="8" rx="1" fill="#ffa500"/>
+             <text x="24" y="19" font-size="7" fill="#ffa500" text-anchor="middle" font-family="mono">9V</text>
+             <circle cx="2" cy="14" r="2.5" fill="#ffa500"/><circle cx="52" cy="14" r="2.5" fill="#ffa500"/>`,
+            resistor: `<line x1="0" y1="14" x2="10" y2="14" stroke="#c8a060" stroke-width="1.5"/>
+             <rect x="10" y="9" width="40" height="10" rx="2" fill="#fff8ee" stroke="#c8a060" stroke-width="1.5"/>
+             <line x1="17" y1="9" x2="17" y2="19" stroke="#e00" stroke-width="2"/>
+             <line x1="24" y1="9" x2="24" y2="19" stroke="#700" stroke-width="2"/>
+             <line x1="31" y1="9" x2="31" y2="19" stroke="#e00" stroke-width="2"/>
+             <line x1="38" y1="9" x2="38" y2="19" stroke="#990" stroke-width="2"/>
+             <line x1="50" y1="14" x2="60" y2="14" stroke="#c8a060" stroke-width="1.5"/>
+             <circle cx="0" cy="14" r="2.5" fill="#c8a060"/><circle cx="60" cy="14" r="2.5" fill="#c8a060"/>`,
+            led: `<line x1="0" y1="14" x2="16" y2="14" stroke="#dd2222" stroke-width="1.5"/>
+             <polygon points="16,7 16,21 32,14" fill="#fff0f0" stroke="#cc2222" stroke-width="1.5"/>
+             <line x1="32" y1="7" x2="32" y2="21" stroke="#cc2222" stroke-width="1.5"/>
+             <line x1="32" y1="14" x2="60" y2="14" stroke="#dd2222" stroke-width="1.5"/>
+             <line x1="36" y1="9" x2="42" y2="3" stroke="#dd2222" stroke-width="1" stroke-dasharray="2,1"/>
+             <line x1="42" y1="11" x2="50" y2="5" stroke="#dd2222" stroke-width="1" stroke-dasharray="2,1"/>
+             <circle cx="0" cy="14" r="2.5" fill="#cc2222"/><circle cx="60" cy="14" r="2.5" fill="#cc2222"/>`,
+        };
+
+        let trayOffset = 0;
+        const traySlots = document.getElementById('traySlots');
+
+        function renderTray() {
+            traySlots.innerHTML = '';
+            const visible = TRAY_ITEMS.slice(trayOffset, trayOffset + 5);
+            visible.forEach((item, i) => {
+                const slot = document.createElement('div');
+                slot.className = 'comp-slot';
+                slot.dataset.type = item.type;
+                slot.dataset.idx = trayOffset + i;
+                slot.innerHTML = `<svg viewBox="0 0 60 28">${TRAY_SVG[item.type] || ''}</svg><span>${item.label}</span>`;
+
+                slot.addEventListener('mousedown', e => {
+                    if (levelDone) return;
+                    e.preventDefault();
+                    startDrag(item.type, e);
+                    slot.classList.add('dragging');
+                });
+
+                traySlots.appendChild(slot);
+            });
+        }
+
+        function shiftTray(dir) {
+            trayOffset = Math.max(0, Math.min(TRAY_ITEMS.length - 5, trayOffset + dir));
+            renderTray();
+        }
+        renderTray();
+
+        let dragType = null;
+        const ghost = document.getElementById('ghost');
+        const ghostSvg = document.getElementById('ghost-svg');
+
+        function startDrag(type, e) {
+            dragType = type;
+            ghostSvg.innerHTML = TRAY_SVG[type] || '';
+            ghostSvg.setAttribute('viewBox', '0 0 60 28');
+            ghost.style.display = 'block';
+            ghost.style.left = (e.clientX - 32) + 'px';
+            ghost.style.top = (e.clientY - 15) + 'px';
+        }
+
+        document.addEventListener('mousemove', e => {
+            if (!dragType) return;
+            ghost.style.left = (e.clientX - 32) + 'px';
+            ghost.style.top = (e.clientY - 15) + 'px';
+        });
+
+        document.addEventListener('mouseup', e => {
+            if (!dragType) return;
+            ghost.style.display = 'none';
+            document.querySelectorAll('.comp-slot').forEach(s => s.classList.remove('dragging'));
+
+            const bbRect = svg.getBoundingClientRect();
+            // Agrandamos un poco el área de tolerancia de caída
+            if (e.clientX > (bbRect.left - 20) && e.clientX < (bbRect.right + 20) &&
+                e.clientY > (bbRect.top - 20) && e.clientY < (bbRect.bottom + 20)) {
+
+                // Calcular coords relativas SVG
+                const svgX = (e.clientX - bbRect.left) * (640 / bbRect.width);
+                const svgY = (e.clientY - bbRect.top) * (390 / bbRect.height);
+
+                // Solo dropear dentro si las coords son válidas en la placa
+                dropComponent(dragType, svgX, svgY);
+            }
+            dragType = null;
+        });
+
+        let idCtr = 0;
+
+        function nearestHole(svgX, svgY, filter) {
+            let best = null, bestD = Infinity;
+            Object.values(holes).forEach(h => {
+                if (filter && !filter(h)) return;
+                const d = Math.hypot(h.x - svgX, h.y - svgY);
+                if (d < bestD) { bestD = d; best = h; }
+            });
+            return best;
+        }
+
+        function nearestHolePt(svgX, svgY, thresh) {
+            let best = null, bestD = Infinity;
+            Object.values(holes).forEach(h => {
+                const d = Math.hypot(h.x - svgX, h.y - svgY);
+                if (d < bestD && d <= thresh) { bestD = d; best = h; }
+            });
+            return best;
+        }
+
+        function restoreHole(id) {
+            const h = holes[id];
+            if (!h) return;
+            if (h.compId) {
+                const comp = placed.find(c => c.id === h.compId);
+                h.el.setAttribute('fill', comp ? (CC[comp.type] || '#18120a') : '#18120a');
+                // Removing dynamic stroke manipulation to favor clean board render
+            } else {
+                h.el.setAttribute('fill', '#222');
+            }
+        }
+
+        function dropComponent(type, svgX, svgY) {
+            let pinA, pinB;
+            if (type === 'battery') {
+                const col = Math.max(1, Math.min(COLS, Math.round((svgX - COL_X0) / COL_DX) + 1));
+                pinA = holes[`rp_t_${col}`];
+                pinB = holes[`rm_t_${col}`];
+            } else {
+                const h = nearestHole(svgX, svgY, h => !h.isRail);
+                if (!h) return;
+                pinA = h;
+                pinB = holes[`${h.rowId}_${Math.min(COLS, h.col + 4)}`];
+            }
+            if (!pinA || !pinB) return;
+            const id = `c${++idCtr}`;
+            renderComp(id, type, pinA, pinB);
+            placed.push({ id, type, pinA: pinA.id, pinB: pinB.id });
+            fb('Componente colocado. Haz CLIC DIRECTO en cualquer orificio para cablear o arrástralo para moverlo.', '');
+        }
+
+        const CC = { battery: '#e07000', resistor: '#99662a', led: '#cc2222' };
+        const CF = { battery: '#fff9ee', resistor: '#fff8ee', led: '#fff0f0' };
+
+        function renderComp(id, type, hA, hB) {
+            const g = svgEl('g', { 'data-cid': id });
+
+            const x1 = hA.x, y1 = hA.y, x2 = hB.x, y2 = hB.y;
+            const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+            const ang = Math.atan2(y2 - y1, x2 - x1) * (180 / Math.PI);
+            const len = Math.hypot(x2 - x1, y2 - y1);
+
+            const legClr = CC[type];
+            g.appendChild(svgEl('line', { x1, y1, x2, y2, stroke: legClr, 'stroke-width': 1.2, opacity: .5, 'pointer-events': 'none' }));
+
+            const bW = Math.max(len * .6, 20);
+            g.appendChild(svgEl('rect', {
+                x: mx - bW / 2, y: my - 8, width: bW, height: 16, rx: 3,
+                fill: CF[type], stroke: CC[type], 'stroke-width': 2,
+                transform: `rotate(${ang} ${mx} ${my})`, cursor: 'grab'
+            }));
+
+            if (type === 'led') {
+                g.appendChild(svgEl('polygon', {
+                    points: `${mx - bW / 2 + 4},${my - 6} ${mx - bW / 2 + 4},${my + 6} ${mx + bW / 2 - 4},${my}`,
+                    fill: 'rgba(255,80,80,.25)', stroke: CC[type], 'stroke-width': 1.4,
+                    transform: `rotate(${ang} ${mx} ${my})`, 'pointer-events': 'none'
+                }));
+            } else if (type === 'resistor') {
+                [-9, -3, 3, 9].forEach((dx, i) => {
+                    g.appendChild(svgEl('line', {
+                        x1: mx + dx, y1: my - 7, x2: mx + dx, y2: my + 7,
+                        stroke: ['#e00', '#700', '#e00', '#990'][i], 'stroke-width': 2.5,
+                        transform: `rotate(${ang} ${mx} ${my})`, 'pointer-events': 'none'
+                    }));
+                });
+            } else if (type === 'battery') {
+                g.appendChild(svgEl('text', {
+                    x: mx, y: my + 4, 'font-size': 10, fill: CC[type],
+                    'text-anchor': 'middle', 'font-family': 'mono',
+                    transform: `rotate(${ang} ${mx} ${my})`, 'pointer-events': 'none'
+                }, '9V'));
+            }
+
+            [hA, hB].forEach(h => {
+                const dot = svgEl('circle', { cx: h.x, cy: h.y, r: HOLE_R, fill: CC[type], stroke: '#000', 'stroke-width': 1, opacity: .9, 'pointer-events': 'none' });
+                g.appendChild(dot);
+                h.compId = id;
+                h.el.setAttribute('fill', CC[type]);
+                h.el.setAttribute('stroke', '#000');
+            });
+
+            g.addEventListener('contextmenu', e => { e.preventDefault(); e.stopPropagation(); deleteComp(id, hA, hB, g); });
+
+            // Permite Mover Componente (Arrastrar)
+            g.addEventListener('mousedown', e => {
+                if (e.button !== 0 || dragType || levelDone) return;
+                e.preventDefault();
+                e.stopPropagation();
+                // Lo borramos del modelo
+                const tp = type;
+                deleteComp(id, hA, hB, g);
+                // Le damos control de arrastre de nuevo simulando venir de la bandeja
+                startDrag(tp, e);
+            });
+
+            compLayer.appendChild(g);
+        }
+
+        function deleteComp(id, hA, hB, el) {
+            el.remove();
+            const i = placed.findIndex(c => c.id === id);
+            if (i >= 0) placed.splice(i, 1);
+            [hA, hB].forEach(h => {
+                // Removing dynamic stroke manipulation to favor clean board render
+                if (h) { h.compId = null; h.el.setAttribute('fill', '#222'); }
+            });
+            fb('Componente eliminado u organizado. Clic derecho en cables para borrarlos también.', '');
+        }
+
+        // Ya no existen toggles ni "wireMode" manuales
+        function handleHoleClick(id) {
+            if (!selectedHole) {
+                selectedHole = id;
+                holes[id].el.setAttribute('fill', '#ffa500');
+                holes[id].el.setAttribute('stroke', '#ff8800');
+                fb(`Pin inicial seleccionado (${id.replace('_', ' col')}). Ahora haz clic en el agujero destino.`, 'warn');
+            } else {
+                if (selectedHole === id) { clearSel(); return; }
+                connectHoles(selectedHole, id);
+                clearSel();
+            }
+        }
+
+        function clearSel() {
+            if (selectedHole) restoreHole(selectedHole);
+            selectedHole = null;
+        }
+
+        function connectHoles(aId, bId) {
+            const key = [aId, bId].sort().join('||');
+            if (wires.find(w => w.key === key)) { fb('Ese cable ya existe.', 'warn'); return; }
+            const hA = holes[aId], hB = holes[bId];
+            const clr = getWireColor(hA.net, hB.net);
+
+            const path = svgEl('path', {
+                d: buildPath(hA, hB),
+                stroke: clr, 'stroke-width': 2.2, fill: 'none', opacity: .88,
+                'stroke-linecap': 'round', 'data-key': key, cursor: 'pointer'
+            });
+
+            path.addEventListener('contextmenu', e => {
+                e.preventDefault(); path.remove();
+                const i = wires.findIndex(w => w.key === key);
+                if (i >= 0) wires.splice(i, 1);
+                fb('Cable eliminado.', '');
+            });
+
+            wireLayer.appendChild(path);
+            wires.push({ key, from: aId, to: bId, el: path, clr });
+            fb(`Cable conectado (${hA.net} → ${hB.net})`, '');
+        }
+
+        function buildPath(hA, hB) {
+            const mx = (hA.x + hB.x) / 2, cy = Math.min(hA.y, hB.y) - 20;
+            return `M${hA.x} ${hA.y} Q${mx} ${cy} ${hB.x} ${hB.y}`;
+        }
+
+        function makeUF() {
+            const p = {};
+            Object.keys(holes).forEach(k => p[k] = k);
+            const rg = {};
+            Object.values(holes).forEach(h => { if (h.rail) (rg[h.rail] || (rg[h.rail] = [])).push(h.id); });
+            Object.values(rg).forEach(arr => { for (let i = 1; i < arr.length; i++)union(p, arr[0], arr[i]); });
+            for (let c = 1; c <= COLS; c++) {
+                ['a', 'b', 'c', 'd', 'e'].reduce((prev, r) => { union(p, prev, `${r}_${c}`); return `${r}_${c}`; }, 'a_' + c);
+                ['f', 'g', 'h', 'i', 'j'].reduce((prev, r) => { union(p, prev, `${r}_${c}`); return `${r}_${c}`; }, 'f_' + c);
+            }
+            wires.forEach(w => union(p, w.from, w.to));
+            return p;
+        }
+        function find(p, x) { return p[x] === x ? x : (p[x] = find(p, p[x])); }
+        function union(p, a, b) { p[find(p, a)] = find(p, b); }
+
+        function verificar() {
+            if (levelDone) return;
+            const typeName = { battery: 'bateria', resistor: 'resistencia', led: 'LED' };
+
+            // Obligar a usar exactamente la bandeja del nivel (sin extras ni faltantes)
+            const req = {};
+            TRAY_ITEMS.forEach((t) => {
+                req[t.type] = (req[t.type] || 0) + 1;
+            });
+
+            const plc = {};
+            placed.forEach((c) => {
+                plc[c.type] = (plc[c.type] || 0) + 1;
+            });
+
+            if (placed.length !== TRAY_ITEMS.length) {
+                fb('Requerimiento: usa exactamente ' + TRAY_ITEMS.length + ' componentes del nivel.', 'warn');
+                return;
+            }
+
+            for (const t in plc) {
+                if (!req[t]) {
+                    fb('Hay componentes extra en el tablero. Eliminalos y vuelve a verificar.', 'warn');
+                    return;
+                }
+            }
+
+            for (const t in req) {
+                if ((plc[t] || 0) !== req[t]) {
+                    fb('Debes colocar exactamente ' + req[t] + ' ' + (typeName[t] || t) + '(s).', 'warn');
+                    return;
+                }
+            }
+
+            const uf = makeUF();
+
+            // Buscar bateria y sus nodos
+            const batteries = placed.filter((c) => c.type === 'battery');
+            if (batteries.length === 0) {
+                fb('Falta la bateria del circuito.', 'warn');
+                return;
+            }
+            const bat = batteries[0];
+
+            const batPlus = find(uf, bat.pinA);
+            const batMinus = find(uf, bat.pinB);
+
+            if (batPlus === batMinus) {
+                fb('Cortocircuito en la bateria. Revisa tus conexiones o cables.', 'err');
+                return;
+            }
+
+            const edges = {};
+            placed.forEach((c) => {
+                if (c.type === 'battery') return;
+                const na = find(uf, c.pinA);
+                const nb = find(uf, c.pinB);
+                if (na !== nb) {
+                    (edges[na] || (edges[na] = [])).push({ to: nb, t: c.type });
+                    (edges[nb] || (edges[nb] = [])).push({ to: na, t: c.type });
+                }
+            });
+
+            // DFS desde positivo para hallar camino al negativo
+            const stack = [[batPlus, new Set()]];
+            const vis = new Set();
+            let success = false;
+            let foundResistor = false;
+            let foundLed = false;
+
+            while (stack.length) {
+                const [cur, typesVisited] = stack.pop();
+                if (cur === batMinus) {
+                    success = true;
+                    if (typesVisited.has('resistor')) foundResistor = true;
+                    if (typesVisited.has('led')) foundLed = true;
+                }
+                if (!vis.has(cur)) {
+                    vis.add(cur);
+                    (edges[cur] || []).forEach(({ to, t }) => {
+                        const nextTypes = new Set(typesVisited);
+                        nextTypes.add(t);
+                        stack.push([to, nextTypes]);
+                    });
+                }
+            }
+
+            if (!success) {
+                fb('Circuito abierto: la corriente no fluye del positivo al negativo de la bateria.', 'err');
+                return;
+            }
+            if (!foundLed) {
+                fb('La corriente fluye, pero no atraviesa ningun LED.', 'warn');
+                return;
+            }
+            if (req.resistor && !foundResistor) {
+                fb('Peligro: faltan resistencias en la trayectoria de corriente.', 'err');
+                return;
+            }
+
+            // Todos los componentes (excepto bateria) deben estar en la red energizada
+            let disconnectedCount = 0;
+            let poweredLeds = 0;
+            let poweredResistors = 0;
+
+            placed.filter((c) => c.type !== 'battery').forEach((c) => {
+                const nA = find(uf, c.pinA);
+                const nB = find(uf, c.pinB);
+                const isPowered = vis.has(nA) && vis.has(nB);
+
+                if (!isPowered) {
+                    disconnectedCount++;
+                    return;
+                }
+
+                if (c.type === 'led') poweredLeds++;
+                if (c.type === 'resistor') poweredResistors++;
+            });
+
+            if (disconnectedCount > 0) {
+                fb('Hay componentes sueltos. Asegurate de que TODOS participen del circuito.', 'warn');
+                return;
+            }
+
+            if (poweredLeds < (req.led || 0) || poweredResistors < (req.resistor || 0)) {
+                fb('Faltan componentes activos en la trayectoria energizada del circuito.', 'warn');
+                return;
+            }
+
+            onSuccess();
+        }
+
+        function onSuccess() {
+            levelDone = true;
+            clearInterval(timerIv);
+
+            const bonus = Math.floor(timeLeft / 10) * 5;
+            const baseXp = 120 + (LEVEL * 15);
+            xp = baseXp + bonus;
+            scoreEl.textContent = xp;
+            const stars = calcStarsFromTime(timeLeft);
+
+            if (window.Progress) {
+                Progress.completeLevel(LEVEL, xp, stars, timeLeft);
+            }
+
+            placed.filter(c => c.type === 'led').forEach(c => {
+                const g = compLayer.querySelector(`[data-cid="${c.id}"]`);
+                if (!g) return;
+                const h1 = holes[c.pinA], h2 = holes[c.pinB];
+                const mx = (h1.x + h2.x) / 2, my = (h1.y + h2.y) / 2;
+                compLayer.appendChild(svgEl('circle', { cx: mx, cy: my, r: 26, fill: 'rgba(255,120,0,.3)', stroke: 'none', 'pointer-events': 'none' }));
+                g.querySelectorAll('rect,polygon').forEach(el => {
+                    el.setAttribute('fill', 'rgba(255,100,0,.7)');
+                    el.setAttribute('stroke', '#ff5500');
+                });
+            });
+
+            wireLayer.querySelectorAll('path').forEach(p => {
+                p.setAttribute('stroke', '#88ff44');
+                p.setAttribute('stroke-width', '3');
+                p.setAttribute('opacity', '1');
+            });
+
+            const starsStr = '★'.repeat(stars);
+            fb(`¡CORRECTO! ${starsStr} LED encendido.`, 'ok');
+            document.getElementById('verifyBtn').disabled = true;
+            document.getElementById('nextBtn').style.display = 'block';
+        }
+
+        function reiniciar() {
+            placed.forEach(c => {
+                const g = compLayer.querySelector(`[data-cid="${c.id}"]`);
+                if (g) g.remove();
+                [holes[c.pinA], holes[c.pinB]].forEach(h => {
+                    if (h) { h.compId = null; h.el.setAttribute('fill', '#ece8d5'); h.el.setAttribute('stroke', h.color); }
+                });
+            });
+            placed.length = 0;
+            wires.forEach(w => w.el.remove());
+            wires.length = 0;
+            wireColorIdx = 0;
+
+            clearSel();
+            levelDone = false;
+            timeLeft = MAX_TIME;
+            xp = 0;
+            scoreEl.textContent = '0';
+            timerEl.classList.remove('danger');
+            timerEl.textContent = fmt(MAX_TIME);
+            document.getElementById('verifyBtn').disabled = false;
+            document.getElementById('nextBtn').style.display = 'none';
+            clearInterval(timerIv);
+            startTimer();
+            fb('Nivel reiniciado. ¡Arrastra componentes y conecta cables!', '');
+        }
+
+        function siguienteNivel() {
+            const stars = calcStarsFromTime(timeLeft);
+            const params = new URLSearchParams({
+                level: LEVEL,
+                xp,
+                stars,
+                time: timeLeft,
+                max: MAX_TIME
+            });
+            location.href = `performance.html?${params.toString()}`;
+        }
+
+        function fb(msg, cls) {
+            const el = document.getElementById('fbEl');
+            el.textContent = msg;
+            el.className = 'feedback' + (cls ? ' ' + cls : '');
+        }
+    </script>
+</body>
+
+</html>

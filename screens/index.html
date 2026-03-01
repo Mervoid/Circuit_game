@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>CIRCUIT MASTER</title>
+
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+        }
+
+        .start-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .game-title {
+            font-family: 'Chakra Petch', sans-serif;
+            font-size: 5rem;
+            font-weight: bold;
+            color: transparent;
+            -webkit-text-stroke: 2px white;
+            margin-bottom: 40px;
+            letter-spacing: 5px;
+            transform: scaley(0.75);
+        }
+
+        .start-btn {
+            font-family: 'Chakra Petch', sans-serif;
+            background: white;
+            border: none;
+            color: black;
+            font-size: 2rem;
+            font-weight: 700;
+
+            padding: 15px 40px;
+            cursor: pointer;
+            transition: 0.9s;
+            text-transform: uppercase;
+            transform: scaley(0.75);
+
+        }
+
+
+        .start-btn:hover {
+            background: #414141;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="start-screen">
+        <img src="../assets/Circuit Master imagenes/menu-logos/LOGO BLANCO.svg" alt="Circuit Master Logo"
+            style="width: 260px; margin-bottom: -50px;">
+        <div class="game-title">CIRCUIT MASTER</div>
+        <button class="start-btn" onclick="location.href='menu.html'">START ></button>
+    </div>
+</body>
+
+</html>

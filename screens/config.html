@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configuración - CIRCUIT MASTER</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #000;
+            color: #fff;
+            font-family: 'Chakra Petch', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .config-window {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            background: #000;
+        }
+
+        .top-action-bar {
+            padding: 40px 100px 20px;
+            display: flex;
+            gap: 40px;
+            border-bottom: 1px solid transparent;
+        }
+
+        .action-txt-btn {
+            background: transparent;
+            border: none;
+            color: #00a8ff;
+            font-family: 'Chakra Petch', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.2s;
+            padding: 10px 0;
+        }
+
+        .action-txt-btn:hover {
+            color: #0088cc;
+            text-shadow: 0 0 8px rgba(0, 168, 255, 0.4);
+        }
+
+        .action-txt-btn.btn-reset {
+            color: #ff3333;
+        }
+
+        .action-txt-btn.btn-reset:hover {
+            color: #cc2222;
+            text-shadow: 0 0 8px rgba(255, 51, 51, 0.4);
+        }
+
+        .config-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 20px 100px;
+            gap: 20px;
+            max-width: 900px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .settings-block {
+            width: 100%;
+            border: 1px solid #1a1a1a;
+            padding: 20px 25px;
+            background: transparent;
+        }
+
+        .block-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 16px;
+            font-weight: 500;
+            color: #ccc;
+            margin-bottom: 20px;
+        }
+
+        .block-title svg {
+            width: 22px;
+            height: 22px;
+            fill: none;
+            stroke: #888;
+            stroke-width: 1.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+
+        .btn-group {
+            display: flex;
+        }
+
+        .outline-btn {
+            background: transparent;
+            border: 1px solid #333;
+            color: #555;
+            padding: 12px 40px;
+            font-family: inherit;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-right: -1px;
+        }
+
+        .outline-btn:hover {
+            border-color: #555;
+            color: #aaa;
+            z-index: 1;
+        }
+
+        .outline-btn.active {
+            border-color: #00a8ff;
+            color: #00a8ff;
+            z-index: 2;
+        }
+
+        .styled-select {
+            width: 100%;
+            max-width: 350px;
+            background: #000;
+            color: #fff;
+            border: 1px solid #333;
+            padding: 12px 15px;
+            font-family: inherit;
+            font-size: 14px;
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23ffffff%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+            background-repeat: no-repeat;
+            background-position: right 15px top 50%;
+            background-size: 10px auto;
+        }
+
+        .styled-select:hover {
+            border-color: #555;
+        }
+
+        .styled-select:focus {
+            outline: none;
+            border-color: #00a8ff;
+        }
+
+
+        .btn-updates {
+            background: transparent;
+            border: 1px solid #333;
+            color: #888;
+            padding: 12px 30px;
+            border-radius: 4px;
+            /* Ligero borde redondeado como la imagen */
+            font-family: inherit;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 5px;
+        }
+
+        .btn-updates:hover {
+            border-color: #555;
+            color: #fff;
+        }
+
+        .footer-credits {
+            border-top: 1px solid #111;
+            padding: 20px 0;
+            text-align: center;
+            color: #444;
+            font-size: 12px;
+            width: 80%;
+            margin: 0 auto;
+        }
+
+        .btn-menu-fixed {
+            position: absolute;
+            top: 40px;
+            right: 40px;
+            background: transparent;
+            border: 1px solid #333;
+            color: #888;
+            padding: 10px 25px;
+            font-family: inherit;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-menu-fixed:hover {
+            border-color: #fff;
+            color: #fff;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="config-window">
+
+        <button class="btn-menu-fixed" onclick="location.href='menu.html'">Menú Principal</button>
+
+        <div class="top-action-bar">
+            <button class="action-txt-btn" id="btnApply" data-i18n="apply">APLICAR</button>
+            <button class="action-txt-btn btn-reset" id="btnReset" data-i18n="reset">RESTABLECER</button>
+        </div>
+
+        <div class="config-content">
+
+            <!-- Bloque Idioma -->
+            <div class="settings-block">
+                <div class="block-title">
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path
+                            d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z">
+                        </path>
+                    </svg>
+                    <span data-i18n="language">Idioma:</span>
+                </div>
+                <div class="btn-group">
+                    <button class="outline-btn" onclick="setLanguage('en')" id="btn-lang-en">English</button>
+                    <button class="outline-btn active" onclick="setLanguage('es')" id="btn-lang-es">Español</button>
+                </div>
+            </div>
+
+            <!-- Bloque Resolución -->
+            <div class="settings-block">
+                <div class="block-title">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                        <line x1="8" y1="21" x2="16" y2="21"></line>
+                        <line x1="12" y1="17" x2="12" y2="21"></line>
+                    </svg>
+                    <span data-i18n="resolution">Resolución de imágenes o animación</span>
+                </div>
+                <select class="styled-select" id="resSelect">
+                    <option value="low" data-i18n="res_low">Baja</option>
+                    <option value="medium" selected data-i18n="res_medium">Media</option>
+                    <option value="high" data-i18n="res_high">Alta</option>
+                </select>
+            </div>
+
+            <!-- Bloque Actualizaciones -->
+            <div class="settings-block">
+                <div class="block-title">
+                    <span style="color:#fff;" data-i18n="updates">Actualizaciones</span>
+                </div>
+                <button class="btn-updates" id="btnCheckUpdates" data-i18n="check_updates">Buscar
+                    actualizaciones</button>
+            </div>
+
+        </div>
+
+        <div class="footer-credits">
+            <span data-i18n="credits_text">Créditos | Versión 1.0 | Licencia</span>
+        </div>
+
+    </div>
+
+    <script>
+        let currentLang = 'es';
+        let tempLang = 'es';
+
+        let currentRes = 'medium';
+        let tempRes = 'medium';
+
+        const translations = {
+            'es': {
+                'apply': 'APLICAR',
+                'reset': 'RESTABLECER',
+                'language': 'Idioma:',
+                'resolution': 'Resolución de imágenes o animación',
+                'res_low': 'Baja',
+                'res_medium': 'Media',
+                'res_high': 'Alta',
+                'updates': 'Actualizaciones',
+                'check_updates': 'Buscar actualizaciones',
+                'credits_text': 'Créditos | Versión 1.0 | Licencia'
+            },
+            'en': {
+                'apply': 'APPLY',
+                'reset': 'RESET',
+                'language': 'Language:',
+                'resolution': 'Image or Animation Resolution',
+                'res_low': 'Low',
+                'res_medium': 'Medium',
+                'res_high': 'High',
+                'updates': 'Updates',
+                'check_updates': 'Check for Updates',
+                'credits_text': 'Credits | Version 1.0 | License'
+            }
+        };
+
+        // Cambiar selección temporal de idioma (sin guardar aun)
+        function setLanguage(lang) {
+            tempLang = lang;
+            document.getElementById('btn-lang-en').classList.toggle('active', lang === 'en');
+            document.getElementById('btn-lang-es').classList.toggle('active', lang === 'es');
+        }
+
+        // Aplica traduciones al DOM
+        function renderTranslations(lang) {
+            const elements = document.querySelectorAll('[data-i18n]');
+            elements.forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    // Si el elemento contiene HTML especial (ej. SVG en título) mantenemos la parte visual
+                    if (el.tagName === 'SPAN' && el.previousElementSibling && el.previousElementSibling.tagName === 'SVG') {
+                        el.textContent = translations[lang][key];
+                    } else if (el.tagName === 'OPTION') {
+                        el.textContent = translations[lang][key];
+                    } else {
+                        // Para el botón superior y textos sueltos
+                        el.textContent = translations[lang][key];
+                    }
+                }
+            });
+        }
+
+        document.getElementById('btnApply').addEventListener('click', () => {
+            currentLang = tempLang;
+            currentRes = document.getElementById('resSelect').value;
+
+            localStorage.setItem('gameLang', currentLang);
+            localStorage.setItem('gameRes', currentRes);
+
+            renderTranslations(currentLang);
+            console.log("Configuración APLICADA:", currentLang, currentRes);
+
+            // Efecto visual feedback (brillo rápido)
+            const btn = document.getElementById('btnApply');
+            btn.style.textShadow = '0 0 15px #00a8ff';
+            setTimeout(() => btn.style.textShadow = '', 300);
+        });
+
+        document.getElementById('btnReset').addEventListener('click', () => {
+            // Valores por defecto
+            tempLang = 'es';
+            currentLang = 'es';
+            tempRes = 'medium';
+            currentRes = 'medium';
+
+            localStorage.setItem('gameLang', 'es');
+            localStorage.setItem('gameRes', 'medium');
+
+            setLanguage('es');
+            document.getElementById('resSelect').value = 'medium';
+            renderTranslations('es');
+            console.log("Configuración RESTABLECIDA a valores por defecto");
+
+            const btn = document.getElementById('btnReset');
+            btn.style.textShadow = '0 0 15px #ff3333';
+            setTimeout(() => btn.style.textShadow = '', 300);
+        });
+
+        // Al iniciar
+        window.onload = function () {
+            currentLang = localStorage.getItem('gameLang') || 'es';
+            currentRes = localStorage.getItem('gameRes') || 'medium';
+
+            tempLang = currentLang;
+            setLanguage(currentLang);
+
+            const select = document.getElementById('resSelect');
+            if (select.querySelector(`option[value="${currentRes}"]`)) {
+                select.value = currentRes;
+            }
+
+            renderTranslations(currentLang);
+        };
+    </script>
+</body>
+
+</html>

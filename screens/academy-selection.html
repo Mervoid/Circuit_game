@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Circuit Master - Academy</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #000;
+            color: #fff;
+            font-family: 'Chakra Petch', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .game-window {
+            width: 80%;
+            max-width: 1200px;
+            min-width: 900px;
+            height: 75vh;
+            min-height: 600px;
+            display: flex;
+            flex-direction: column;
+            background: #000;
+        }
+
+        .header-section {
+            padding: 40px 0 20px 0;
+            text-align: center;
+        }
+
+        .header-section h1 {
+            font-size: 40px;
+            letter-spacing: 2px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .header-section p {
+            font-size: 20px;
+            color: #ccc;
+            margin-top: 5px;
+            font-weight: 400;
+        }
+
+        .divider {
+            height: 1px;
+            background-color: #333;
+            margin: 0 40px;
+        }
+
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+            padding: 20px 0;
+        }
+
+        .modules-container {
+            display: flex;
+            gap: 20px;
+        }
+
+        .module-card {
+            width: 220px;
+            height: 250px;
+            border: 1px solid #333;
+            background: transparent;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+            color: #ccc;
+        }
+
+        .module-card.active,
+        .module-card:hover {
+            border-color: #fff;
+            color: #fff;
+        }
+
+        .btn-oval {
+            border: 1px solid #444;
+            color: #ccc;
+            background: transparent;
+            padding: 12px 60px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-oval:hover {
+            border-color: #fff;
+            color: #fff;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        footer {
+            height: 80px;
+            border-top: 1px solid #333;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 30px;
+        }
+
+        .footer-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 16px;
+            color: #ccc;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .footer-left img {
+            width: 28px;
+            transition: all 0.2s;
+            filter: grayscale(1) brightness(0.8);
+        }
+
+        .footer-left:hover {
+            color: #fff;
+        }
+
+        .footer-left:hover img {
+            filter: grayscale(0) brightness(1);
+        }
+
+        .version-tag {
+            color: #444;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="game-window">
+        <div class="header-section">
+            <h1>ACADEMY MODE</h1>
+            <p>Seleccion de modulos</p>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="main-content">
+            <div class="modules-container">
+                <div class="module-card active" onclick="location.href='academy-content.html?modulo=1'">
+                    <img src="../assets/Circuit Master imagenes/academy-selection/icono de componentes pasivos.svg"
+                        alt="Componentes Pasivos"
+                        style="width: 80px; margin-bottom: 15px; filter: drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff) drop-shadow(0 1px 0 #fff) drop-shadow(0 -1px 0 #fff);">
+                    <div style="font-size: 16px;">Componentes<br>Pasivos</div>
+                </div>
+
+                <div class="module-card" onclick="location.href='academy-content.html?modulo=3'">
+                    <img src="../assets/Circuit Master imagenes/Componenetes electronicos/microcontrolador.svg"
+                        alt="Componentes Activos"
+                        style="width: 80px; margin-bottom: 15px; filter: invert(1) drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff) drop-shadow(0 1px 0 #fff) drop-shadow(0 -1px 0 #fff);">
+                    <div style="font-size: 16px;">Componentes<br>Activos</div>
+                </div>
+
+                <div class="module-card" onclick="location.href='academy-content.html?modulo=5'">
+                    <img src="../assets/Circuit Master imagenes/Componenetes electronicos/usb_c.svg" alt="Conectores"
+                        style="width: 80px; margin-bottom: 15px; filter: invert(1) drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff) drop-shadow(0 1px 0 #fff) drop-shadow(0 -1px 0 #fff);">
+                    <div style="font-size: 16px;">Conectores</div>
+                </div>
+            </div>
+
+            <button class="btn-oval" onclick="location.href='menu.html'">Volver al Menu</button>
+        </div>
+
+        <footer>
+            <div class="footer-left" onclick="location.href='config.html'">
+                <img src="../assets/Circuit Master imagenes/menu-iconos/icono configuracion.svg" alt="Config">
+                Configuracion
+            </div>
+            <div class="version-tag">Version 1.0</div>
+        </footer>
+    </div>
+</body>
+
+</html>

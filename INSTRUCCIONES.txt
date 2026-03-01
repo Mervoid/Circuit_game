@@ -1,0 +1,64 @@
+================================================================================
+                        CIRCUIT MASTER - GUÍA DE USO
+             Minijuego educativo de circuitos electrónicos
+================================================================================
+
+1. REQUISITOS PREVIOS
+   - Node.js instalado (versión 14 o superior)
+   - npm (Node Package Manager) incluido con Node.js
+   - Sistema operativo: Windows, macOS o Linux
+
+2. INSTALACIÓN INICIAL
+   a) Abre una terminal/consola en la carpeta del proyecto
+   b) Ejecuta el siguiente comando para instalar todas las dependencias:
+      
+      npm install
+      
+   c) Espera a que se completen todas las instalaciones
+
+3. EJECUCIÓN DEL PROYECTO (Desarrollo)
+   Para iniciar la aplicación en modo desarrollo:
+   
+   npm start
+   
+   Esto abrirá una ventana de Electron con la aplicación en ejecución.
+
+4. BUILD/EMPAQUETAMIENTO (Crear ejecutable)
+   Para crear un ejecutable instalable:
+   
+   npm run build
+   
+   El archivo ejecutable se generará en la carpeta "dist/"
+   
+   El instalador podrá ser distribuido para otros usuarios sin necesidad
+   de que tengan Node.js instalado.
+
+5. ESTRUCTURA DEL PROYECTO
+   - main.js: Punto de entrada de la aplicación Electron
+   - preload.js: Script de preload para seguridad en Electron
+   - screens/: Contiene los archivos HTML de las diferentes pantallas
+   - scripts/: Lógica JavaScript de la aplicación
+   - styles/: Estilos CSS
+   - assets/: Imágenes y recursos
+
+6. SOLUCIÓN DE PROBLEMAS
+   
+   Si obtienes error "npm is not recognized":
+     - Asegúrate de tener Node.js instalado correctamente
+     - Reinicia tu terminal/consola
+   
+   Si la aplicación no inicia:
+     - Verifica que npm install se completó sin errores
+     - Intenta eliminar la carpeta "node_modules" y ejecuta npm install nuevamente
+   
+   Si el build no funciona:
+     - Asegúrate de tener permisos de escritura en la carpeta del proyecto
+     - En Windows, intenta ejecutar la consola como administrador
+
+7. DESARROLLO
+   Durante el desarrollo:
+   - Los cambios en archivos HTML, CSS y JavaScript se reflejarán al 
+     recargar la aplicación (Ctrl+R o Cmd+R)
+   - Para cambios en main.js, deberás reiniciar la aplicación (npm start)
+
+================================================================================

@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Logros — CIRCUIT MASTER</title>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: #000;
+            color: #fff;
+            font-family: 'Chakra Petch', sans-serif;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .ach-header {
+            text-align: center;
+            padding: 28px 0 16px;
+            border-bottom: 1px solid #1a1a1a;
+        }
+
+        .ach-header h1 {
+            font-size: 30px;
+            letter-spacing: 4px;
+            font-weight: 700;
+        }
+
+        .ach-count {
+            font-size: 14px;
+            color: #555;
+            margin-top: 6px;
+            letter-spacing: 1px;
+        }
+
+        .ach-count span {
+            color: #00a8ff;
+        }
+
+        .ach-body {
+            flex: 1;
+            max-width: 860px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 20px 30px;
+            overflow-y: auto;
+        }
+
+        /* Barra de progreso global */
+        .global-bar-wrap {
+            margin-bottom: 20px;
+        }
+
+        .global-label {
+            font-size: 10px;
+            color: #444;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .global-bar {
+            height: 6px;
+            background: #111;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .global-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #00a8ff, #0055ff);
+            border-radius: 3px;
+            transition: width .6s ease;
+        }
+
+        /* Categorías */
+        .cat-title {
+            font-size: 10px;
+            color: #444;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 12px 0 7px;
+            border-bottom: 1px solid #111;
+            margin-bottom: 10px;
+        }
+
+        .ach-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 16px;
+            border: 1px solid #1a1a1a;
+            margin-bottom: 7px;
+            transition: background .15s;
+        }
+
+        .ach-item.unlocked {
+            border-left: 4px solid #00a8ff;
+            background: #020608;
+        }
+
+        .ach-item.locked {
+            border-left: 4px solid #222;
+            opacity: .55;
+        }
+
+        .ach-item:hover {
+            background: #080808;
+        }
+
+        .ach-icon {
+            font-size: 26px;
+            min-width: 32px;
+            text-align: center;
+        }
+
+        .ach-info {
+            flex: 1;
+        }
+
+        .ach-name {
+            font-size: 14px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .ach-desc {
+            font-size: 11px;
+            color: #555;
+            margin-top: 2px;
+        }
+
+        .ach-date {
+            font-size: 10px;
+            color: #333;
+            margin-top: 2px;
+        }
+
+        .ach-status-badge {
+            font-size: 11px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 3px 10px;
+            border: 1px solid;
+        }
+
+        .unlocked .ach-status-badge {
+            color: #00a8ff;
+            border-color: #00a8ff;
+        }
+
+        .locked .ach-status-badge {
+            color: #333;
+            border-color: #222;
+        }
+
+        /* Footer */
+        .ach-footer {
+            border-top: 1px solid #111;
+            padding: 12px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-shrink: 0;
+        }
+
+        .nav-btn {
+            border: 1px solid #555;
+            background: #000;
+            color: #aaa;
+            padding: 7px 28px;
+            cursor: pointer;
+            font-size: 13px;
+            font-family: inherit;
+            transition: all .2s;
+        }
+
+        .nav-btn:hover {
+            border-color: #fff;
+            color: #fff;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="ach-header">
+        <h1>LOGROS</h1>
+        <div class="ach-count" id="achCount">Cargando...</div>
+    </div>
+
+    <div class="ach-body">
+        <div class="global-bar-wrap">
+            <div class="global-label">Progreso total</div>
+            <div class="global-bar">
+                <div class="global-fill" id="globalFill" style="width:0%"></div>
+            </div>
+        </div>
+        <div id="achList"></div>
+    </div>
+
+    <div class="ach-footer">
+        <button class="nav-btn" onclick="location.href='menu.html'">← Volver al menú</button>
+        <div style="color:#222;font-size:11px">Versión 1.0</div>
+    </div>
+
+    <script src="../scripts/progress.js"></script>
+    <script>
+        // Definición completa de logros
+        const ACHIEVEMENTS_DEF = [
+            {
+                cat: 'Laboratorio',
+                items: [
+                    { id: 'primer_led', icon: '💡', name: 'Primer LED', desc: 'Completa el Nivel 1 del laboratorio.' },
+                    { id: 'velocidad_ohm', icon: '⚡', name: 'Velocidad de OHM', desc: 'Completa un nivel con más de 60s restantes.' },
+                    { id: 'tres_estrellas', icon: '🌟', name: 'Perfección Total', desc: 'Obtén 3 estrellas en cualquier nivel de lab.' },
+                    { id: 'maratonista', icon: '🏃', name: 'Maratonista', desc: 'Completa 3 niveles de laboratorio.' },
+                    { id: 'nivel5', icon: '🔧', name: 'Medio camino', desc: 'Llega al Nivel 5 del laboratorio.' },
+                    { id: 'nivel9', icon: '🏆', name: 'Maestro de Lab', desc: 'Completa el Nivel 9 del laboratorio.' },
+                ]
+            },
+            {
+                cat: 'Academy',
+                items: [
+                    { id: 'explorador', icon: '🔍', name: 'Explorador', desc: 'Visita al menos 3 módulos del Academy Mode.' },
+                    { id: 'estudioso', icon: '📖', name: 'Estudioso', desc: 'Completa todos los módulos del Academy Mode.' },
+                    { id: 'teorico_practico', icon: '🔗', name: 'Teórico y Práctico', desc: 'Lee un módulo de academy Y completa un nivel de lab.' },
+                ]
+            },
+            {
+                cat: 'Generales',
+                items: [
+                    { id: 'primer_login', icon: '👾', name: 'Bienvenido', desc: 'Accede al juego por primera vez.' },
+                    { id: 'xp_500', icon: '💎', name: 'Coleccionista', desc: 'Acumula 500 XP total.' },
+                    { id: 'todo_explorado', icon: '🗺', name: 'Todo Explorado', desc: 'Visita todas las secciones del menú.' },
+                ]
+            }
+        ];
+
+        // Auto-desbloquear algunos automáticos
+        Progress.unlock('primer_login'); // se desbloquea al entrar a logros
+        const prog = Progress.get();
+
+        // Total
+        const allIds = ACHIEVEMENTS_DEF.flatMap(c => c.items.map(i => i.id));
+        const unlockedCount = allIds.filter(id => Progress.isUnlocked(id)).length;
+        const total = allIds.length;
+
+        document.getElementById('achCount').innerHTML =
+            `<span>${unlockedCount}</span> / ${total} Logros obtenidos`;
+        document.getElementById('globalFill').style.width = `${(unlockedCount / total) * 100}%`;
+
+        // Renderizar lista
+        const listEl = document.getElementById('achList');
+
+        ACHIEVEMENTS_DEF.forEach(cat => {
+            const catDiv = document.createElement('div');
+            catDiv.innerHTML = `<div class="cat-title">${cat.cat}</div>`;
+
+            cat.items.forEach(item => {
+                const unlocked = Progress.isUnlocked(item.id);
+                const date = unlocked ? (prog.achievements[item.id]?.date || '') : '';
+                const dateStr = date ? `<div class="ach-date">Desbloqueado: ${new Date(date).toLocaleDateString('es')}</div>` : '';
+                const el = document.createElement('div');
+                el.className = `ach-item ${unlocked ? 'unlocked' : 'locked'}`;
+                el.innerHTML = `
+      <div class="ach-icon">${unlocked ? item.icon : '🔒'}</div>
+      <div class="ach-info">
+        <div class="ach-name">${item.name}</div>
+        <div class="ach-desc">${item.desc}</div>
+        ${dateStr}
+      </div>
+      <div class="ach-status-badge">${unlocked ? 'Desbloqueado' : 'Bloqueado'}</div>
+    `;
+                catDiv.appendChild(el);
+            });
+            listEl.appendChild(catDiv);
+        });
+    </script>
+</body>
+
+</html>

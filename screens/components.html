@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ComponentPedia - CIRCUIT MASTER</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../styles/game-styles.css">
+    <style>
+        /* Sobreescritura estética para unificar con el estilo Pure Black / Chakra */
+        body.component-pedia {
+            background: #000;
+            color: #fff;
+            font-family: 'Chakra Petch', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .app-container {
+            background: #000;
+            box-shadow: none;
+            border-radius: 0;
+            width: 100%;
+            max-width: 1000px;
+            padding: 20px 40px;
+        }
+
+        .screen-header {
+            text-align: center;
+            border-bottom: 1px solid #333;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .screen-header h1 {
+            color: #fff;
+            font-family: 'Chakra Petch', sans-serif;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            font-size: 32px;
+        }
+
+        .search-box input {
+            background: #000;
+            border: 1px solid #666;
+            color: #fff;
+            font-family: 'Chakra Petch', sans-serif;
+            border-radius: 0;
+            font-size: 16px;
+        }
+
+        .filters p {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .filter-buttons button {
+            background: #000;
+            border: 1px solid #666;
+            color: #fff;
+            font-family: 'Chakra Petch', sans-serif;
+            border-radius: 0;
+            transition: all 0.2s;
+            font-size: 15px;
+            padding: 6px 20px;
+        }
+
+        .filter-buttons button:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: #fff;
+            text-shadow: 0 0 5px #fff;
+        }
+
+        .components-list {
+            height: 55vh;
+            overflow-y: auto;
+            padding-right: 15px;
+        }
+
+        /* Ocultar barra de desplazamiento manteniendo su función */
+        .components-list::-webkit-scrollbar {
+            display: none;
+        }
+
+        .components-list {
+            -ms-overflow-style: none;
+            /* IE y Edge */
+            scrollbar-width: none;
+            /* Firefox */
+        }
+
+        .component-item {
+            background: #000;
+            border: 1px solid #333;
+            border-left: 5px solid #00a8ff;
+            border-radius: 0;
+            font-family: 'Chakra Petch', sans-serif;
+            transition: background 0.2s;
+        }
+
+        .component-item:hover {
+            background: #0a0a0a;
+        }
+
+        .back-nav {
+            margin-top: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #333;
+            padding-top: 20px;
+        }
+
+        .nav-btn {
+            border: 1px solid #666;
+            background: #000;
+            color: #fff;
+            padding: 8px 30px;
+            cursor: pointer;
+            font-size: 16px;
+            font-family: inherit;
+            transition: all 0.2s;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: #fff;
+            text-shadow: 0 0 5px #fff;
+        }
+    </style>
+</head>
+
+<body class="component-pedia">
+    <div class="app-container">
+        <header class="screen-header">
+            <h1>COMPONENTES ELECTRÓNICOS</h1>
+        </header>
+
+        <main class="pedia-main">
+            <div class="search-box">
+                <input type="text" placeholder="Buscar por nombre">
+            </div>
+            <div class="filters">
+                <p>Filtrar por Categoría</p>
+                <div class="filter-buttons">
+                    <button>General</button>
+                    <button>Pasivos</button>
+                    <button>Activos</button>
+                    <button>Conectores</button>
+                </div>
+            </div>
+
+            <div class="components-list" id="components-list-container">
+                <!-- El contenido se inyectará mediante JavaScript -->
+            </div>
+
+            <div class="back-nav">
+                <button class="nav-btn" onclick="location.href='menu.html'">Volver al menú</button>
+                <div style="color: #666; font-size: 14px;">Versión 1.0</div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // BASE DE DATOS DE COMPONENTES - PREPARADA PARA ESCALAR masivamente
+        const dbComponentes = [
+            // ==================== PASIVOS ====================
+            {
+                id: 1,
+                nombre: "Resistor",
+                categoria: "Pasivos",
+                resumen: "Limita el flujo de corriente eléctrica.",
+                img: "../assets/Circuit Master imagenes/components/imagen resistor.svg"
+            },
+            {
+                id: 2,
+                nombre: "Condensador",
+                categoria: "Pasivos",
+                resumen: "Almacena carga eléctrica temporalmente en forma de campo eléctrico.",
+                img: "../assets/Circuit Master imagenes/components/imagen condensador.svg"
+            },
+            {
+                id: 5,
+                nombre: "Inductor",
+                categoria: "Pasivos",
+                resumen: "Almacena energía en un campo magnético al ser atravesado por una corriente.",
+                img: "../assets/Circuit Master imagenes/Componenetes electronicos/inductor.svg"
+            },
+            {
+                id: "transformador",
+                nombre: "Transformador",
+                categoria: "Pasivos",
+                resumen: "Transfiere energía entre circuitos modificando el nivel de voltaje mediante inducción.",
+                img: "../assets/Circuit Master imagenes/Componenetes electronicos/transformador.svg"
+            },
+            {
+                id: "potenciometro",
+                nombre: "Potenciómetro",
+                categoria: "Pasivos",
+                resumen: "Resistor de valor variable para control manual (ej. volumen, brillo).",
+                img: "../assets/Circuit Master imagenes/Componenetes electronicos/potenciometro.svg"
+            },
+            {
+                id: "termistor",
+                nombre: "Termistor",
+                categoria: "Pasivos",
+                resumen: "Varía su resistencia en función de la temperatura ambiente (NTC o PTC).",
+                img: "../assets/Circuit Master imagenes/Componenetes electronicos/termistor.svg"
+            },
+            {
+                id: "ldr",
+                nombre: "Fotoresistencia (LDR)",
+                categoria: "Pasivos",
+                resumen: "Cambia su resistencia dependiendo de la cantidad de luz que incide sobre ella.",
+                img: "../assets/Circuit Master imagenes/Componenetes electronicos/ldr.svg"
+            },
+            {
+                id: "fusible",
+                nombre: "Fusible",
+                categoria: "Pasivos",
+                resumen: "Interrumpe el circuito de forma irreversible ante sobrecorrientes para proteger el sistema.",
+                img: "../assets/Circuit Master imagenes/Componenetes electronicos/fusible.svg"
+            },
+            {
+                id: "rele",
+                nombre: "Relé",
+                categoria: "Pasivos",
+                resumen: "Interruptor mecánico controlado eléctricamente por medio de un electroimán.",
+                img: "../assets/Circuit Master imagenes/Componenetes electronicos/rele.svg"
+            },
+            {
+                id: "cristal_oscilador",
+                nombre: "Cristal Oscilador",
+                categoria: "Pasivos",
+                resumen: "Resuena a una frecuencia mecánica muy precisa para dar reloj a microcontroladores.",
+                img: "../assets/Circuit Master imagenes/Componenetes electronicos/cristal_oscilador.svg"
+            },
+
+            // ==================== ACTIVOS ====================
+            {
+                id: 3,
+                nombre: "Transistor BJT",
+                categoria: "Activos",
+                resumen: "Amplifica o conmuta señales electrónicas controlado por corriente de base.",
+                img: "../assets/Circuit Master imagenes/components/imagen transitor.svg"
+            },
+            {
+                id: "mosfet",
+                nombre: "Transistor MOSFET",
+                categoria: "Activos",
+                resumen: "Conmuta cargas de muy alta potencia y alta velocidad controlado por tensión (Voltaje).",
+                img: "../assets/Circuit Master imagenes/Componenetes electronicos/mosfet.svg"
+            },
+            {
+                id: "diodo_rectificador",
+                nombre: "Diodo Rectificador",
+                categoria: "Activos",
+                resumen: "Permite el flujo de corriente en una sola dirección (conversión AC a DC).",
+                img: "../assets/Circuit Master imagenes/Componenetes electronicos/diodo_rectificador.svg"
+            },
+            {
+                id: 4,
+                nombre: "Diodo LED",
+                categoria: "Activos",
+                resumen: "Emite luz al paso de corriente cuando se polariza directamente.",
+                img: "../assets/Circuit Master imagenes/components/imagen led.svg"
+            },
+            {
+                id: "diodo_zener",
+                nombre: "Diodo Zener",
+                categoria: "Activos",
+                resumen: "Mantiene un voltaje de referencia constante operando en polarización inversa.",
+                img: "../assets/Circuit Master imagenes/Componenetes electronicos/diodo_zener.svg"
+            },
+            {
+                id: "puente_diodos",
+                nombre: "Puente de Diodos",
+                categoria: "Activos",
+                resumen: "Arreglo de 4 diodos que convierte onda completa de corriente alterna a contínua.",
+                img: "../assets/Circuit Master imagenes/Componenetes electronicos/puente_diodos.svg"
+            },
+            {
+                id: "optoacoplador",
+                nombre: "Optoacoplador",
+                categoria: "Activos",
+                resumen: "Transfiere señal eléctricamente aislada mediante luz interna (LED + Fototransistor).",
+                img: "../assets/Circuit Master imagenes/Componenetes electronicos/optoacoplador.svg"
+            },
+            {
+                id: "microcontrolador",
+                nombre: "Microcontrolador",
+                categoria: "Activos",
+                resumen: "Circuito integrado programable autónomo para procesamiento y control lógico de E/S.",
+                img: "../assets/Circuit Master imagenes/Componenetes electronicos/microcontrolador.svg"
+            },
+            {
+                id: "opamp",
+                nombre: "Amplificador Operacional",
+                categoria: "Activos",
+                resumen: "Acondiciona, filtra, suma o multiplica señales analógicas de alta impedancia.",
+                img: "../assets/Circuit Master imagenes/Componenetes electronicos/opamp.svg"
+            },
+            {
+                id: "regulador_voltaje",
+                nombre: "Regulador de Voltaje",
+                categoria: "Activos",
+                resumen: "Estabiliza estáticamente la tensión de salida ante variaciones de voltaje de entrada.",
+                img: "../assets/Circuit Master imagenes/Componenetes electronicos/regulador_voltaje.svg"
+            },
+            {
+                id: "ic555",
+                nombre: "Circuito Integrado 555",
+                categoria: "Activos",
+                resumen: "Temporizador, oscilador y generador de pulsos de propósito general.",
+                img: "../assets/Circuit Master imagenes/Componenetes electronicos/ic555.svg"
+            },
+
+            // ==================== CONECTORES ====================
+            {
+                id: "header",
+                nombre: "Header de Pines",
+                categoria: "Conectores",
+                resumen: "Interfaz de conexión modular estándar de 2.54mm (Macho/Hembra).",
+                img: "../assets/Circuit Master imagenes/Componenetes electronicos/header.svg"
+            },
+            {
+                id: "bornera",
+                nombre: "Bornera de Tornillo",
+                categoria: "Conectores",
+                resumen: "Terminal robusto PCB para asegurar y apretar cableado de potencia permanente.",
+                img: "../assets/Circuit Master imagenes/Componenetes electronicos/bornera.svg"
+            },
+            {
+                id: "jst",
+                nombre: "Conector JST",
+                categoria: "Conectores",
+                resumen: "Interfaz polarizada pequeña de acople rápido para baterías LiPo y sensores modulares.",
+                img: "../assets/Circuit Master imagenes/Componenetes electronicos/jst.svg"
+            },
+            {
+                id: "jack_dc",
+                nombre: "Jack DC (Barril)",
+                categoria: "Conectores",
+                resumen: "Puerto cilíndrico estándar para adaptadores de alimentación externa de pared.",
+                img: "../assets/Circuit Master imagenes/Componenetes electronicos/jack_dc.svg"
+            },
+            {
+                id: "usb_c",
+                nombre: "Conector USB Tipo C",
+                categoria: "Conectores",
+                resumen: "Interfaz moderna de comunicación de datos de alta velocidad y Modos de Entrega de Potencia (PD).",
+                img: "../assets/Circuit Master imagenes/Componenetes electronicos/usb_c.svg"
+            },
+            {
+                id: "sma",
+                nombre: "Conector SMA",
+                categoria: "Conectores",
+                resumen: "Puerto roscado de muy baja pérdida y alta frecuencia para antenas y señales de radio(RF).",
+                img: "../assets/Circuit Master imagenes/Componenetes electronicos/sma.svg"
+            },
+            {
+                id: "switch",
+                nombre: "Interruptor / Pulsador",
+                categoria: "Conectores",
+                resumen: "Elemento mecánico táctil que abre o cierra el paso de corriente manualmente.",
+                img: "../assets/Circuit Master imagenes/Componenetes electronicos/switch.svg"
+            }
+        ];
+
+        const listContainer = document.getElementById('components-list-container');
+        const searchInput = document.querySelector('.search-box input');
+        const filterButtons = document.querySelectorAll('.filter-buttons button');
+
+        let currentFilter = 'General';
+        let currentSearch = '';
+
+        // Función principal de Renderizado
+        function renderComponentes() {
+            listContainer.innerHTML = '';
+
+            const filtrados = dbComponentes.filter(comp => {
+                const matchCategory = currentFilter === 'General' || comp.categoria === currentFilter;
+                const matchSearch = comp.nombre.toLowerCase().includes(currentSearch.toLowerCase()) ||
+                    comp.resumen.toLowerCase().includes(currentSearch.toLowerCase());
+                return matchCategory && matchSearch;
+            });
+
+            if (filtrados.length === 0) {
+                listContainer.innerHTML = '<p style="text-align:center; margin-top: 20px; color:#888;">No se encontraron componentes.</p>';
+                return;
+            }
+
+            filtrados.forEach(comp => {
+                const div = document.createElement('div');
+                div.className = 'component-item';
+
+                div.innerHTML = `
+                    ${comp.img ? `<img src="${comp.img}" alt="${comp.nombre}" style="width:60px; float:right; margin-left:10px;">` : ''}
+                    <p><strong>${comp.nombre}</strong> - ${comp.categoria}</p>
+                    <p>${comp.resumen}</p>
+                `;
+
+                // Efecto interactivo doble click para ir a otra interfaz
+                div.style.cursor = 'pointer';
+                div.addEventListener('dblclick', () => {
+                    const canOpenAcademyModule = Number.isInteger(comp.id) && comp.id >= 1 && comp.id <= 10;
+                    if (canOpenAcademyModule) {
+                        location.href = `academy-content.html?modulo=${comp.id}`;
+                        return;
+                    }
+
+                    alert('Este componente no tiene modulo Academy directo. Revisa su ficha aqui o usa Academy Mode.');
+                });
+
+                listContainer.appendChild(div);
+            });
+        }
+
+        // Lógica Buscar
+        searchInput.addEventListener('input', (e) => {
+            currentSearch = e.target.value;
+            renderComponentes();
+        });
+
+        // Función unificada para aplicar el filtro
+        function applyFilter(filterName) {
+            currentFilter = filterName;
+            filterButtons.forEach(b => {
+                if (b.textContent === filterName) {
+                    b.style.backgroundColor = 'rgba(255, 255, 255, 0.1)';
+                    b.style.borderColor = '#fff';
+                } else {
+                    b.style.backgroundColor = '';
+                    b.style.borderColor = '#666';
+                }
+            });
+            renderComponentes();
+        }
+
+        // Lógica Filtrar botones
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                applyFilter(e.target.textContent);
+            });
+        });
+
+        // Inicializar leyendo parámetros URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const urlFilter = urlParams.get('filter');
+        if (urlFilter && ['General', 'Pasivos', 'Activos', 'Conectores'].includes(urlFilter)) {
+            applyFilter(urlFilter);
+        } else {
+            applyFilter('General');
+        }
+
+    </script>
+</body>
+
+</html>
